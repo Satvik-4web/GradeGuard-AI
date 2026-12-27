@@ -48,6 +48,8 @@ export const LiveSandbox: React.FC<Props> = ({ onOpenSavedCase }) => {
 
   const fileInputRef = useRef<HTMLInputElement | null>(null);
   const patramInputRef = useRef<HTMLInputElement | null>(null);
+  const [draggingPdf, setDraggingPdf] = useState(false);
+  const [draggingJson, setDraggingJson] = useState(false);
   const [uploading, setUploading] = useState(false);
   const [uploadErr, setUploadErr] = useState<string | null>(null);
   const [uploadResult, setUploadResult] = useState<{
@@ -229,13 +231,22 @@ export const LiveSandbox: React.FC<Props> = ({ onOpenSavedCase }) => {
           </p>
 
           <div
-            onDragOver={(e) => e.preventDefault()}
+            onDragOver={(e) => {
+              e.preventDefault();
+              setDraggingPdf(true);
+            }}
+            onDragLeave={() => setDraggingPdf(false)}
             onDrop={(e) => {
               e.preventDefault();
+              setDraggingPdf(false);
               void handlePdfUpload(e.dataTransfer.files);
             }}
             onClick={() => fileInputRef.current?.click()}
-            className="mt-3 flex cursor-pointer flex-col items-center justify-center rounded-2xl border-2 border-dashed border-slate-300 bg-slate-50/70 px-4 py-6 text-center transition hover:border-cobalt-600 hover:bg-cobalt-50/40"
+            className={`mt-3 flex cursor-pointer flex-col items-center justify-center rounded-2xl border-2 border-dashed px-4 py-6 text-center transition ${
+              draggingPdf
+                ? 'scale-[1.01] border-cobalt-600 bg-cobalt-50 shadow-inner'
+                : 'border-slate-300 bg-slate-50/70 hover:border-cobalt-600 hover:bg-cobalt-50/40'
+            }`}
           >
             <input
               ref={fileInputRef}
@@ -266,13 +277,22 @@ export const LiveSandbox: React.FC<Props> = ({ onOpenSavedCase }) => {
           </p>
 
           <div
-            onDragOver={(e) => e.preventDefault()}
+            onDragOver={(e) => {
+              e.preventDefault();
+              setDraggingJson(true);
+            }}
+            onDragLeave={() => setDraggingJson(false)}
             onDrop={(e) => {
               e.preventDefault();
+              setDraggingJson(false);
               void handlePatramJsonUpload(e.dataTransfer.files);
             }}
             onClick={() => patramInputRef.current?.click()}
-            className="mt-3 flex cursor-pointer flex-col items-center justify-center rounded-2xl border-2 border-dashed border-emerald-300 bg-emerald-50/40 px-4 py-6 text-center transition hover:border-emerald-600 hover:bg-emerald-50"
+            className={`mt-3 flex cursor-pointer flex-col items-center justify-center rounded-2xl border-2 border-dashed px-4 py-6 text-center transition ${
+              draggingJson
+                ? 'scale-[1.01] border-emerald-600 bg-emerald-50 shadow-inner'
+                : 'border-emerald-300 bg-emerald-50/40 hover:border-emerald-600 hover:bg-emerald-50'
+            }`}
           >
             <input
               ref={patramInputRef}

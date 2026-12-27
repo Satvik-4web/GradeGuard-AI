@@ -17,7 +17,7 @@ import {
   Trash2,
   X,
 } from 'lucide-react';
-import { BenchmarkArena } from './components/BenchmarkArena';
+import { BenchmarkArena, type PatramLivePayload } from './components/BenchmarkArena';
 import { DocumentViewer } from './components/DocumentViewer';
 import { LiveSandbox } from './components/LiveSandbox';
 import { QuestionMarksChart } from './components/QuestionMarksChart';
@@ -95,6 +95,7 @@ export default function App() {
   const [selectedId, setSelectedId] = useState<string>('GG02');
   const [detail, setDetail] = useState<CaseDetailResponse | null>(null);
   const [benchmark, setBenchmark] = useState<BenchmarkSummary | null>(null);
+  const [patramLive, setPatramLive] = useState<PatramLivePayload | null>(null);
   const [loadingDetail, setLoadingDetail] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -145,13 +146,25 @@ export default function App() {
   }, []);
 
   useEffect(() => {
-    void refreshCases();
-
-    fetch('/api/benchmark')
-      .then((r) => r.json())
-      .then((data: BenchmarkSummary) => setBenchmark(data))
-      .catch(() => {});
-  }, [refreshCases]);
+    let mounted = true;
+    Promise.all([
+      fetch('/api/cases').then((r) => r.json()),
+      fetch('/api/benchmark').then((r) => r.json()),
+      fetch('/api/patram-live').then((r) => r.json()),
+    ])
+      .then(([casesData, benchData, patramData]) => {
+        if (!mounted) return;
+        setCases(casesData as CaseListItem[]);
+        setBenchmark(benchData as BenchmarkSummary);
+        setPatramLive(patramData as PatramLivePayload);
+      })
+      .catch(() => {
+        if (mounted) setError('Backend is not running. Start FastAPI on port 8000.');
+      });
+    return () => {
+      mounted = false;
+    };
+  }, []);
 
   const loadCase = useCallback((caseId: string) => {
     setSelectedId(caseId);
@@ -186,12 +199,34 @@ export default function App() {
     loadCase(selectedId);
   }, []);
 
-  const stepCase = (dir: -1 | 1) => {
-    if (!cases.length) return;
-    const idx = cases.findIndex((c) => c.case_id === selectedId);
-    const next = cases[(idx + dir + cases.length) % cases.length];
-    loadCase(next.case_id);
-  };
+  const stepCase = useCallback(
+    (dir: -1 | 1) => {
+      if (!cases.length) return;
+      const idx = cases.findIndex((c) => c.case_id === selectedId);
+      const next = cases[(idx + dir + cases.length) % cases.length];
+      loadCase(next.case_id);
+    },
+    [cases, selectedId, loadCase],
+  );
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (
+        e.target instanceof HTMLInputElement ||
+        e.target instanceof HTMLTextAreaElement ||
+        e.target instanceof HTMLSelectElement
+      ) {
+        return;
+      }
+      if (e.key === '1') setTab('desk');
+      else if (e.key === '2') setTab('benchmark');
+      else if (e.key === '3') setTab('sandbox');
+      else if (tab === 'desk' && e.key.toLowerCase() === 'j') stepCase(1);
+      else if (tab === 'desk' && e.key.toLowerCase() === 'k') stepCase(-1);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [tab, stepCase]);
 
   const handleDeleteLiveCase = async (caseId: string) => {
     await fetch(`/api/live-cases/${caseId}`, { method: 'DELETE' });
@@ -434,6 +469,7 @@ export default function App() {
         {tab === 'benchmark' && (
           <BenchmarkArena
             summary={benchmark}
+            patramLive={patramLive}
             onJumpToCase={(cid) => {
               setTab('desk');
               loadCase(cid);
@@ -514,8 +550,12 @@ export default function App() {
             </section>
 
             {loadingDetail || !report || !verdict ? (
-              <div className="rounded-2xl border border-slate-200 bg-white p-16 text-center text-sm text-slate-500">
-                Loading exam pages…
+              <div className="space-y-4">
+                <div className="h-44 animate-pulse rounded-3xl border border-slate-200 bg-white/80" />
+                <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
+                  <div className="h-80 animate-pulse rounded-2xl border border-slate-200 bg-white/80 lg:col-span-7" />
+                  <div className="h-80 animate-pulse rounded-2xl border border-slate-200 bg-white/80 lg:col-span-5" />
+                </div>
               </div>
             ) : (
               <>
@@ -851,6 +891,24 @@ export default function App() {
           </div>
         )}
       </main>
+
+      <footer className="mx-auto mt-6 flex max-w-6xl flex-wrap items-center justify-between gap-3 border-t border-slate-200/80 px-5 py-5 text-[11px] text-slate-500">
+        <div className="flex flex-wrap items-center gap-2">
+          <span className="font-bold text-slate-700">GradeGuard AI</span>
+          <span>·</span>
+          <span>Evidence-first exam evaluation auditor (advisory only, never modifies grades)</span>
+        </div>
+        <div className="flex items-center gap-3 font-mono text-[10px]">
+          <span>
+            <kbd className="rounded border border-slate-300 bg-white px-1.5 py-0.5 font-bold text-slate-700">J</kbd>/
+            <kbd className="rounded border border-slate-300 bg-white px-1.5 py-0.5 font-bold text-slate-700">K</kbd> case
+          </span>
+          <span>
+            <kbd className="rounded border border-slate-300 bg-white px-1.5 py-0.5 font-bold text-slate-700">1</kbd>–
+            <kbd className="rounded border border-slate-300 bg-white px-1.5 py-0.5 font-bold text-slate-700">3</kbd> tabs
+          </span>
+        </div>
+      </footer>
     </div>
   );
 }

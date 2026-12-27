@@ -4,10 +4,11 @@ import type { BenchmarkSummary, MetricsBlock } from '../types';
 
 interface Props {
   summary: BenchmarkSummary | null;
+  patramLive?: PatramLivePayload | null;
   onJumpToCase: (caseId: string) => void;
 }
 
-interface PatramLiveRun {
+export interface PatramLiveRun {
   case_id: string;
   model: string;
   actual_marks: string;
@@ -21,7 +22,7 @@ interface PatramLiveRun {
   notes: string;
 }
 
-interface PatramLivePayload {
+export interface PatramLivePayload {
   workflow_id: string;
   model: string;
   credits_remaining: number;
@@ -70,16 +71,18 @@ const MetricRow: React.FC<{
   </div>
 );
 
-export const BenchmarkArena: React.FC<Props> = ({ summary, onJumpToCase }) => {
+export const BenchmarkArena: React.FC<Props> = ({ summary, patramLive, onJumpToCase }) => {
   const [split, setSplit] = useState<'overall' | 'dev' | 'held_out'>('overall');
-  const [patram, setPatram] = useState<PatramLivePayload | null>(null);
+  const [fetchedPatram, setFetchedPatram] = useState<PatramLivePayload | null>(null);
+  const patram = patramLive ?? fetchedPatram;
 
   useEffect(() => {
+    if (patramLive) return;
     fetch('/api/patram-live')
       .then((r) => r.json())
-      .then((d: PatramLivePayload) => setPatram(d))
+      .then((d: PatramLivePayload) => setFetchedPatram(d))
       .catch(() => {});
-  }, []);
+  }, [patramLive]);
 
   if (!summary) {
     return <div className="p-8 text-sm text-slate-500">Loading verified benchmark results…</div>;

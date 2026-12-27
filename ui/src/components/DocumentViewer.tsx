@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { motion } from 'framer-motion';
 import {
   ChevronLeft,
   ChevronRight,
@@ -216,15 +217,23 @@ export const DocumentViewer: React.FC<Props> = ({
                 className="block h-auto w-full select-none"
               />
               {showBox && highlight?.bbox && (
-                <div
-                  className="pointer-events-none absolute rounded-md border-[3px] border-cobalt-600 bg-cobalt-600/10 ring-4 ring-cobalt-400/30 transition-all duration-300"
+                <motion.div
+                  key={`${activeFile}-${activePage}-${highlight.text}`}
+                  initial={{ opacity: 0, scale: 1.08 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
+                  className="pointer-events-none absolute rounded-md border-[3px] border-cobalt-600 bg-cobalt-600/10 ring-4 ring-cobalt-400/35"
                   style={{
                     left: `${highlight.bbox.x0 * 100}%`,
                     top: `${highlight.bbox.y0 * 100}%`,
                     width: `${(highlight.bbox.x1 - highlight.bbox.x0) * 100}%`,
                     height: `${(highlight.bbox.y1 - highlight.bbox.y0) * 100}%`,
                   }}
-                />
+                >
+                  <span className="absolute -top-6 right-0 rounded bg-cobalt-700 px-1.5 py-0.5 font-mono text-[9px] font-bold text-white shadow">
+                    EVIDENCE
+                  </span>
+                </motion.div>
               )}
             </div>
           </div>
