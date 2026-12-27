@@ -1,21 +1,10 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "buildCommand": "cd ui && npm install --no-audit --no-fund && npm run build",
-  "outputDirectory": "ui/dist",
   "functions": {
-    "api/index.py": {
+    "server.py": {
       "maxDuration": 30,
-      "includeFiles": "{engine,fixtures,evaluation,workflow,report}/**"
+      "includeFiles": "{engine,fixtures,evaluation,workflow,report,ui/dist}/**"
     }
-  },
-  "rewrites": [
-    {
-      "source": "/api/(.*)",
-      "destination": "/api/index.py"
-    },
-    {
-      "source": "/((?!api/|assets/).*)",
-      "destination": "/index.html"
-    }
-  ]
+  }
 }
