@@ -12,6 +12,7 @@ demo-video/out/
 demo-video/.remotion/
 live_cases/
 SUBMISSION_PACK/
+.vercel/
 *.zip
 
 # Environment & secrets

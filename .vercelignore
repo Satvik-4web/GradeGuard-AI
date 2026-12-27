@@ -1,0 +1,14 @@
+demo/
+demo-video/
+dummy_upload_tests/
+tests/
+live_cases/
+ui/node_modules/
+.git/
+.pytest_cache/
+__pycache__/
+*.pyc
+*.mp4
+*.zip
+.env
+.env.local

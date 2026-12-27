@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import os
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Dict, List, Literal, Optional
@@ -34,10 +35,15 @@ from engine.schema import AuditReport, CaseInput, ResolutionState
 
 ROOT_DIR = Path(__file__).resolve().parent
 FIXTURES_DIR = ROOT_DIR / "fixtures"
-LIVE_CASES_DIR = ROOT_DIR / "live_cases"
 EVAL_DIR = ROOT_DIR / "evaluation"
 WORKFLOW_DIR = ROOT_DIR / "workflow"
-STATE_FILE = ROOT_DIR / "evaluation" / "demo_resolutions.json"
+
+if os.environ.get("VERCEL"):
+    LIVE_CASES_DIR = Path("/tmp/gradeguard_live_cases")
+    STATE_FILE = Path("/tmp/gradeguard_demo_resolutions.json")
+else:
+    LIVE_CASES_DIR = ROOT_DIR / "live_cases"
+    STATE_FILE = ROOT_DIR / "evaluation" / "demo_resolutions.json"
 
 app = FastAPI(
     title="GradeGuard AI API",
