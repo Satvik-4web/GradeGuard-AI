@@ -277,7 +277,7 @@ export default function App() {
     : [];
 
   return (
-    <div className="blueprint-canvas min-h-screen text-ink">
+    <div className="blueprint-canvas min-h-screen overflow-x-hidden text-ink">
       {/* Sleek Opening Reveal Overlay */}
       <AnimatePresence>
         {showIntro && (
@@ -356,11 +356,11 @@ export default function App() {
 
       {/* Flagship Product Header */}
       <header className="sticky top-0 z-30 border-b border-slate-200/80 bg-white/90 backdrop-blur-xl">
-        <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-3">
+        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-2.5 px-4 py-2.5 sm:px-5 sm:py-3">
           <button
             onClick={() => setShowIntro(true)}
             title="Replay opening animation"
-            className="group flex items-center gap-3 text-left"
+            className="group flex items-center gap-2.5 text-left"
           >
             <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-slate-950 text-white shadow-sm ring-1 ring-slate-800 transition group-hover:scale-105 group-hover:bg-cobalt-800">
               <Scale className="h-5 w-5" />
@@ -379,7 +379,7 @@ export default function App() {
             </div>
           </button>
 
-          <nav className="flex items-center gap-1 rounded-full border border-slate-200/90 bg-slate-100/90 p-1">
+          <nav className="order-3 flex w-full items-center justify-center gap-1 rounded-full border border-slate-200/90 bg-slate-100/90 p-1 sm:order-none sm:w-auto">
             {([
               ['desk', 'Check Exam', FileCheck2],
               ['benchmark', 'Benchmarks', BarChart3],
@@ -390,7 +390,7 @@ export default function App() {
                 <button
                   key={key}
                   onClick={() => setTab(key)}
-                  className={`relative inline-flex items-center gap-1.5 rounded-full px-4 py-1.5 text-xs font-bold transition-colors ${
+                  className={`relative inline-flex flex-1 items-center justify-center gap-1.5 rounded-full px-3 py-1.5 text-[11px] font-bold transition-colors sm:flex-initial sm:px-4 sm:text-xs ${
                     active ? 'text-white' : 'text-slate-600 hover:text-slate-950'
                   }`}
                 >
@@ -401,8 +401,8 @@ export default function App() {
                       className="absolute inset-0 rounded-full bg-slate-950 shadow-sm"
                     />
                   )}
-                  <Icon className="relative z-10 h-3.5 w-3.5" />
-                  <span className="relative z-10">{label}</span>
+                  <Icon className="relative z-10 h-3.5 w-3.5 shrink-0" />
+                  <span className="relative z-10 whitespace-nowrap">{label}</span>
                 </button>
               );
             })}
@@ -412,7 +412,7 @@ export default function App() {
             whileHover={{ scale: 1.03 }}
             whileTap={{ scale: 0.97 }}
             onClick={() => applyDemoStep(0)}
-            className="inline-flex items-center gap-1.5 rounded-full bg-cobalt-700 px-4 py-2 text-xs font-bold text-white shadow-sm transition hover:bg-cobalt-800"
+            className="inline-flex items-center gap-1.5 rounded-full bg-cobalt-700 px-3.5 py-2 text-xs font-bold text-white shadow-sm transition hover:bg-cobalt-800 sm:px-4"
           >
             <Play className="h-3.5 w-3.5" />
             Watch Demo

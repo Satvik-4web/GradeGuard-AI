@@ -481,5 +481,11 @@ def serve_spa(full_path: str) -> FileResponse:
         return FileResponse(candidate)
     index_file = UI_DIST_DIR / "index.html"
     if index_file.exists():
-        return FileResponse(index_file)
+        return FileResponse(
+            index_file,
+            headers={
+                "Cache-Control": "no-store, no-cache, must-revalidate, max-age=0",
+                "Pragma": "no-cache",
+            },
+        )
     raise HTTPException(status_code=404, detail="UI build not found. Run 'npm run build' in ui/.")
