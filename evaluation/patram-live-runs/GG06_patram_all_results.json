@@ -1,0 +1,162 @@
+{
+  "workflow": "GradeGuard AI - Exam Evaluation Auditor",
+  "ranAt": "2026-12-27T20:47:54.649Z",
+  "decision": {
+    "outcome": {
+      "status": "approve",
+      "title": "Passes every check",
+      "summary": "All 4 checks passed."
+    },
+    "rules": [
+      {
+        "id": "omga02m",
+        "label": "booklet_vs_cover equals 0",
+        "status": "pass",
+        "detail": "booklet_vs_cover is 0."
+      },
+      {
+        "id": "dkkngeg",
+        "label": "Booklet Marks: candidate_id is the same name as Cover Fields: cover_candidate_id",
+        "status": "pass",
+        "detail": "Booklet Marks: candidate_id (GG-006) and Cover Fields: cover_candidate_id (GG-006) are the same name: 100% alike, at least 100%."
+      },
+      {
+        "id": "4ppk6ta",
+        "label": "Cover Fields: cover_candidate_id is the same name as Register Fields: register_candidate_id",
+        "status": "pass",
+        "detail": "Cover Fields: cover_candidate_id (GG-006) and Register Fields: register_candidate_id (GG-006) are the same name: 100% alike, at least 100%."
+      },
+      {
+        "id": "qhwjqci",
+        "label": "cover_vs_register equals 0",
+        "status": "pass",
+        "detail": "cover_vs_register is 0."
+      }
+    ],
+    "figures": [
+      {
+        "label": "booklet_vs_cover",
+        "value": "0"
+      },
+      {
+        "label": "cover_vs_register",
+        "value": "0"
+      }
+    ]
+  },
+  "blocks": [
+    {
+      "id": "zlxxqmn",
+      "title": "Evaluated Booklet",
+      "type": "document",
+      "status": "done",
+      "facts": {},
+      "text": "",
+      "note": "Not verified: the model was not asked what kind of document this is.",
+      "error": null
+    },
+    {
+      "id": "s6or5j7",
+      "title": "Cover Sheet",
+      "type": "document",
+      "status": "done",
+      "facts": {},
+      "text": "",
+      "note": "Not verified: the model was not asked what kind of document this is.",
+      "error": null
+    },
+    {
+      "id": "hjtg66n",
+      "title": "Marks Register",
+      "type": "document",
+      "status": "done",
+      "facts": {},
+      "text": "",
+      "note": "Not verified: the model was not asked what kind of document this is.",
+      "error": null
+    },
+    {
+      "id": "wzeypu4",
+      "title": "Booklet Marks",
+      "type": "extract",
+      "status": "done",
+      "facts": {
+        "candidate_id": "GG-006",
+        "exam_code": "DEMO-CS-101",
+        "q1_mark": 8,
+        "q2_mark": 11,
+        "unreadable_or_missing_notes": null
+      },
+      "text": "{\n  \"candidate_id\": \"GG-006\",\n  \"exam_code\": \"DEMO-CS-101\",\n  \"q1_mark\": 8,\n  \"q2_mark\": 11,\n  \"unreadable_or_missing_notes\": null\n}",
+      "note": null,
+      "error": null
+    },
+    {
+      "id": "jvdzq11",
+      "title": "Cover Fields",
+      "type": "extract",
+      "status": "done",
+      "facts": {
+        "cover_candidate_id": "GG-006",
+        "cover_exam_code": "DEMO-CS-101",
+        "cover_total": 39,
+        "max_marks": 10
+      },
+      "text": "{\"cover_candidate_id\": \"GG-006\", \"cover_exam_code\": \"DEMO-CS-101\", \"cover_total\": 39, \"max_marks\": 10}",
+      "note": null,
+      "error": null
+    },
+    {
+      "id": "kg1kvwl",
+      "title": "Register Fields",
+      "type": "extract",
+      "status": "done",
+      "facts": {
+        "register_candidate_id": "GG-006",
+        "register_exam_code": "DEMO-CS-101",
+        "register_total": 39
+      },
+      "text": "{\"register_candidate_id\": \"GG-006\", \"register_exam_code\": \"DEMO-CS-101\", \"register_total\": 39}",
+      "note": null,
+      "error": null
+    },
+    {
+      "id": "i4e0h79",
+      "title": "Booklet Marks (Pages 4-6)",
+      "type": "extract",
+      "status": "done",
+      "facts": {
+        "q3_mark": 6.5,
+        "q4_mark": 9,
+        "q5_mark": 4.5,
+        "unreadable_or_missing_notes_p4_6": null
+      },
+      "text": "{\"q3_mark\": 6.5, \"q4_mark\": 9, \"q5_mark\": 4.5, \"unreadable_or_missing_notes_p4_6\": null}",
+      "note": null,
+      "error": null
+    },
+    {
+      "id": "1nd0ws5",
+      "title": "Reconciliation Checks",
+      "type": "check",
+      "status": "done",
+      "facts": {
+        "booklet_vs_cover": 0,
+        "cover_vs_register": 0
+      },
+      "text": "",
+      "note": null,
+      "error": null
+    },
+    {
+      "id": "aaeabex",
+      "title": "Examiner Review",
+      "type": "review",
+      "status": "done",
+      "facts": {},
+      "text": "",
+      "note": "Stopped.",
+      "error": null
+    }
+  ]
+}

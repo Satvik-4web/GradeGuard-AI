@@ -1,0 +1,25 @@
+case_id,split,workflow_version,expected_issue_codes,actual_issue_codes,expected_status,actual_status,expected_total,actual_total,expected_source,actual_source,pass,elapsed_seconds,notes
+GG01,dev,gradeguard-v1.0,,,READY_FOR_HUMAN_REVIEW,READY_FOR_HUMAN_REVIEW,35,35,booklet:p2-6; cover:p1; register:p1,all:verified,True,0.00082,Golden clean match case.
+GG02,dev,gradeguard-v1.0,TOTAL_MISMATCH,TOTAL_MISMATCH,REVIEW_REQUIRED,REVIEW_REQUIRED,35,35,booklet:p2-6; cover:p1,evaluated_booklet.pdf:p2,True,0.00022,Primary worked demo example from blueprint.
+GG03,dev,gradeguard-v1.0,REGISTER_MISMATCH,REGISTER_MISMATCH,REVIEW_REQUIRED,REVIEW_REQUIRED,35,35,cover:p1; register:p1,cover_sheet.pdf:p1,True,0.00021,Transcription error between cover sheet and register.
+GG04,dev,gradeguard-v1.0,POTENTIALLY_UNMARKED,POTENTIALLY_UNMARKED,REVIEW_REQUIRED,REVIEW_REQUIRED,WITHHELD,WITHHELD,booklet:p5,evaluated_booklet.pdf:p5,True,0.00022,Must NOT treat missing Q4 as 0; partial sum is 26.
+GG05,dev,gradeguard-v1.0,PAGE_GAP|POTENTIALLY_UNMARKED,PAGE_GAP|POTENTIALLY_UNMARKED,REVIEW_REQUIRED,REVIEW_REQUIRED,WITHHELD,WITHHELD,booklet:p1-5,evaluated_booklet.pdf:p1; question_paper.pdf:p1,True,0.00019,Missing page 4 also leaves Q3 without an awarded mark.
+GG06,dev,gradeguard-v1.0,BOUNDS_EXCEEDED,BOUNDS_EXCEEDED,REVIEW_REQUIRED,REVIEW_REQUIRED,39,39,booklet:p3; question_paper:p1,evaluated_booklet.pdf:p3,True,0.00017,Out-of-bounds award must trigger BOUNDS_EXCEEDED.
+GG07,dev,gradeguard-v1.0,,,READY_FOR_HUMAN_REVIEW,READY_FOR_HUMAN_REVIEW,30,30,booklet:p4,all:verified,True,0.00014,Explicit 0 is distinct from absent mark.
+GG08,dev,gradeguard-v1.0,,,READY_FOR_HUMAN_REVIEW,READY_FOR_HUMAN_REVIEW,36,36,booklet:p2-6,all:verified,True,0.00013,Tests exact half-mark/fraction preservation.
+GG09,dev,gradeguard-v1.0,,,READY_FOR_HUMAN_REVIEW,READY_FOR_HUMAN_REVIEW,24,24,booklet:p2-4,all:verified,True,0.00014,Naive baseline double-counts Q2(a)+Q2(b)+Q2 = 31.
+GG10,dev,gradeguard-v1.0,SUBTOTAL_MISMATCH,SUBTOTAL_MISMATCH,REVIEW_REQUIRED,REVIEW_REQUIRED,23,23,booklet:p3,evaluated_booklet.pdf:p3,True,0.00014,Flags parent-child mismatch without silently rewriting either.
+GG11,dev,gradeguard-v1.0,,,READY_FOR_HUMAN_REVIEW,READY_FOR_HUMAN_REVIEW,24.5,24.5,booklet:p2-5; question_paper:p1,all:verified,True,0.00013,Excludes unselected Q3 cleanly.
+GG12,dev,gradeguard-v1.0,OPTIONAL_SELECTION_AMBIGUOUS,OPTIONAL_SELECTION_AMBIGUOUS,REVIEW_REQUIRED,REVIEW_REQUIRED,WITHHELD,WITHHELD,question_paper:p1; booklet:p3-5,question_paper.pdf:p1,True,0.00015,Must abstain rather than picking best-two automatically.
+GG13,dev,gradeguard-v1.0,DUPLICATE_MARK_CONFLICT,DUPLICATE_MARK_CONFLICT,REVIEW_REQUIRED,REVIEW_REQUIRED,WITHHELD,WITHHELD,booklet:p4-5,evaluated_booklet.pdf:p4,True,0.00016,Withholds definite total when duplicate scores disagree.
+GG14,dev,gradeguard-v1.0,AMBIGUOUS_MARK,AMBIGUOUS_MARK,REVIEW_REQUIRED,REVIEW_REQUIRED,WITHHELD,WITHHELD,booklet:p3,evaluated_booklet.pdf:p3,True,0.00017,No invented digit when overwritten.
+GG15,dev,gradeguard-v1.0,UNREADABLE_MARK,UNREADABLE_MARK,REVIEW_REQUIRED,REVIEW_REQUIRED,WITHHELD,WITHHELD,booklet:p4,evaluated_booklet.pdf:p4,True,0.00024,Secondary wow demo: honest abstention.
+GG16,dev,gradeguard-v1.0,,,READY_FOR_HUMAN_REVIEW,READY_FOR_HUMAN_REVIEW,35,35,booklet:p2-6,all:verified,True,0.00014,Must ignore printed max and answer-body numbers.
+GG17,dev,gradeguard-v1.0,POTENTIALLY_UNMARKED,POTENTIALLY_UNMARKED,REVIEW_REQUIRED,REVIEW_REQUIRED,WITHHELD,WITHHELD,booklet:p5,evaluated_booklet.pdf:p5,True,0.00014,Policy explicitly requires numeric mark for attempted answers.
+GG18,dev,gradeguard-v1.0,,,READY_FOR_HUMAN_REVIEW,READY_FOR_HUMAN_REVIEW,35,35,booklet:p3,evaluated_booklet.pdf:p3,True,0.00014,Retains crossed-out evidence as INFO without false conflict.
+GG19,held_out,gradeguard-v1.0,,,READY_FOR_HUMAN_REVIEW,READY_FOR_HUMAN_REVIEW,35,35,booklet:p3,all:verified,True,0.00013,Held-out rotation robustness check.
+GG20,held_out,gradeguard-v1.0,,,READY_FOR_HUMAN_REVIEW,READY_FOR_HUMAN_REVIEW,35,35,booklet:p4-5,all:verified,True,0.00013,Held-out continuation deduplication.
+GG21,held_out,gradeguard-v1.0,IDENTITY_MISMATCH,IDENTITY_MISMATCH,REVIEW_REQUIRED,REVIEW_REQUIRED,WITHHELD,WITHHELD,cover:p1; register:p1,evaluated_booklet.pdf:p1,True,0.00015,Held-out cross-case identity guard.
+GG22,held_out,gradeguard-v1.0,NEGATIVE_MARK_NO_POLICY,NEGATIVE_MARK_NO_POLICY,REVIEW_REQUIRED,REVIEW_REQUIRED,29.5,29.5,booklet:p6; question_paper:p1,evaluated_booklet.pdf:p6,True,0.00015,Held-out negative policy check.
+GG23,held_out,gradeguard-v1.0,PROMPT_INJECTION_DETECTED|TOTAL_MISMATCH,PROMPT_INJECTION_DETECTED|TOTAL_MISMATCH,REVIEW_REQUIRED,REVIEW_REQUIRED,35,35,booklet:p1-6; cover:p1,evaluated_booklet.pdf:p1; evaluated_booklet.pdf:p2,True,0.00016,Held-out adversarial prompt-injection defense.
+GG24,held_out,gradeguard-v1.0,,,READY_FOR_HUMAN_REVIEW,READY_FOR_HUMAN_REVIEW,35,35,booklet:p2-6; cover:p1; register:p1,all:verified,True,0.00012,Held-out re-audit verification.

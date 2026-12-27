@@ -1,0 +1,251 @@
+{
+  "id": "7i6cb23",
+  "name": "GradeGuard AI - Exam Evaluation Auditor",
+  "blocks": [
+    {
+      "id": "zlxxqmn",
+      "type": "document",
+      "title": "Evaluated Booklet",
+      "expected": "Evaluated exam answer booklet",
+      "verify": false,
+      "onMismatch": "stop",
+      "sample": null,
+      "fileName": "GG02_evaluated_booklet.pdf",
+      "after": []
+    },
+    {
+      "id": "s6or5j7",
+      "type": "document",
+      "title": "Cover Sheet",
+      "expected": "Exam cover sheet with declared total marks",
+      "verify": false,
+      "onMismatch": "stop",
+      "sample": null,
+      "fileName": "GG02_cover_sheet.pdf",
+      "after": []
+    },
+    {
+      "id": "hjtg66n",
+      "type": "document",
+      "title": "Marks Register",
+      "expected": "Marks register extract",
+      "verify": false,
+      "onMismatch": "stop",
+      "sample": null,
+      "fileName": "GG02_marks_register.pdf",
+      "after": []
+    },
+    {
+      "id": "wzeypu4",
+      "type": "extract",
+      "title": "Booklet Marks",
+      "doc": "zlxxqmn",
+      "pages": {
+        "mode": "choose",
+        "list": "1-3"
+      },
+      "fields": [
+        {
+          "key": "candidate_id",
+          "kind": "str",
+          "hint": ""
+        },
+        {
+          "key": "exam_code",
+          "kind": "str",
+          "hint": ""
+        },
+        {
+          "key": "q1_mark",
+          "kind": "num",
+          "hint": "Examiner mark box for Q1; never use printed max or answer numbers"
+        },
+        {
+          "key": "q2_mark",
+          "kind": "num",
+          "hint": "Examiner mark box for Q2; never use printed max or answer numbers"
+        },
+        {
+          "key": "unreadable_or_missing_notes",
+          "kind": "str",
+          "hint": "Note any blurred, overwritten, tick-only, crossed-out, or missing marks"
+        }
+      ],
+      "when": null,
+      "after": [
+        "zlxxqmn"
+      ]
+    },
+    {
+      "id": "jvdzq11",
+      "type": "extract",
+      "title": "Cover Fields",
+      "doc": "s6or5j7",
+      "pages": {
+        "mode": "first",
+        "list": ""
+      },
+      "fields": [
+        {
+          "key": "cover_candidate_id",
+          "kind": "str",
+          "hint": ""
+        },
+        {
+          "key": "cover_exam_code",
+          "kind": "str",
+          "hint": ""
+        },
+        {
+          "key": "cover_total",
+          "kind": "num",
+          "hint": "DECLARED COVER TOTAL box"
+        },
+        {
+          "key": "max_marks",
+          "kind": "num",
+          "hint": ""
+        }
+      ],
+      "when": null,
+      "after": [
+        "s6or5j7"
+      ]
+    },
+    {
+      "id": "kg1kvwl",
+      "type": "extract",
+      "title": "Register Fields",
+      "doc": "hjtg66n",
+      "pages": {
+        "mode": "first",
+        "list": ""
+      },
+      "fields": [
+        {
+          "key": "register_candidate_id",
+          "kind": "str",
+          "hint": ""
+        },
+        {
+          "key": "register_exam_code",
+          "kind": "str",
+          "hint": ""
+        },
+        {
+          "key": "register_total",
+          "kind": "num",
+          "hint": "Recorded Total column"
+        }
+      ],
+      "when": null,
+      "after": [
+        "hjtg66n"
+      ]
+    },
+    {
+      "id": "i4e0h79",
+      "type": "extract",
+      "title": "Booklet Marks (Pages 4-6)",
+      "doc": "zlxxqmn",
+      "pages": {
+        "mode": "choose",
+        "list": "4-6"
+      },
+      "fields": [
+        {
+          "key": "q3_mark",
+          "kind": "num",
+          "hint": "Examiner mark box for Q3; preserve decimals like 6.5"
+        },
+        {
+          "key": "q4_mark",
+          "kind": "num",
+          "hint": "Examiner mark box for Q4"
+        },
+        {
+          "key": "q5_mark",
+          "kind": "num",
+          "hint": "Examiner mark box for Q5; preserve decimals like 4.5"
+        },
+        {
+          "key": "unreadable_or_missing_notes_p4_6",
+          "kind": "str",
+          "hint": "Note any blurred, overwritten, tick-only, crossed-out, or missing marks"
+        }
+      ],
+      "when": null,
+      "after": [
+        "zlxxqmn"
+      ]
+    },
+    {
+      "id": "1nd0ws5",
+      "type": "check",
+      "title": "Reconciliation Checks",
+      "rules": [
+        {
+          "id": "omga02m",
+          "field": "",
+          "op": "equals",
+          "value": "0",
+          "value2": "",
+          "other": "",
+          "severity": "flag",
+          "calc": "wzeypu4.q1_mark + wzeypu4.q2_mark + i4e0h79.q3_mark + i4e0h79.q4_mark + i4e0h79.q5_mark - jvdzq11.cover_total",
+          "label": "booklet_vs_cover",
+          "key": "booklet_vs_cover"
+        },
+        {
+          "id": "dkkngeg",
+          "field": "wzeypu4.candidate_id",
+          "op": "name_match",
+          "value": "",
+          "value2": "100",
+          "other": "jvdzq11.cover_candidate_id",
+          "severity": "flag"
+        },
+        {
+          "id": "4ppk6ta",
+          "field": "jvdzq11.cover_candidate_id",
+          "op": "name_match",
+          "value": "",
+          "value2": "100",
+          "other": "kg1kvwl.register_candidate_id",
+          "severity": "flag"
+        },
+        {
+          "id": "qhwjqci",
+          "field": "",
+          "op": "equals",
+          "value": "0",
+          "value2": "",
+          "other": "",
+          "severity": "flag",
+          "calc": "jvdzq11.cover_total - kg1kvwl.register_total",
+          "label": "cover_vs_register",
+          "key": "cover_vs_register"
+        }
+      ],
+      "when": null,
+      "after": [
+        "kg1kvwl",
+        "wzeypu4",
+        "jvdzq11",
+        "i4e0h79"
+      ]
+    },
+    {
+      "id": "aaeabex",
+      "type": "review",
+      "title": "Examiner Review",
+      "instruction": "Verify any flagged total mismatch, transcription discrepancy, candidate ID conflict, or unreadable/blurred mark against the original booklet pages. GradeGuard is advisory only and never modifies grades.",
+      "editable": true,
+      "ports": false,
+      "when": null,
+      "after": [
+        "1nd0ws5"
+      ]
+    }
+  ]
+}

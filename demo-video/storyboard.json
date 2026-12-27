@@ -1,0 +1,42 @@
+{
+  "meta": {
+    "title": "GradeGuard AI — BharatGen Patram Innovision 2026 Track 1 Demo",
+    "durationSec": 169.85,
+    "fps": 30,
+    "width": 1920,
+    "height": 1080,
+    "narrativeStructure": "problem-solution",
+    "aestheticDirection": "Cobalt Ink & Paper Precision",
+    "fonts": {
+      "display": { "family": "Plus Jakarta Sans", "weights": ["700", "800"] },
+      "body": { "family": "Plus Jakarta Sans", "weights": ["400", "500", "600"] },
+      "mono": { "family": "JetBrains Mono", "weights": ["500", "700"] }
+    },
+    "colors": {
+      "background": "#070D1A",
+      "surface": "#F6F5F0",
+      "primary": "#F8FAFC",
+      "muted": "#94A3B8",
+      "accent": "#2563EB",
+      "highlight": "#10B981"
+    }
+  },
+  "voice": {
+    "enabled": true,
+    "voiceName": "en-IN-PrabhatNeural",
+    "gender": "male",
+    "tone": ["confident", "warm", "authoritative"],
+    "pace": "moderate"
+  },
+  "scenes": [
+    { "id": "hook", "act": "hook", "startSec": 0, "durationSec": 21.16, "theme": "dark" },
+    { "id": "reveal", "act": "reveal", "startSec": 21.16, "durationSec": 20.94, "theme": "paper" },
+    { "id": "playground", "act": "showcase", "startSec": 42.10, "durationSec": 16.28, "theme": "dark" },
+    { "id": "mismatch", "act": "showcase", "startSec": 58.38, "durationSec": 24.13, "theme": "paper" },
+    { "id": "abstention", "act": "showcase", "startSec": 82.51, "durationSec": 20.22, "theme": "dark" },
+    { "id": "defense", "act": "showcase", "startSec": 102.73, "durationSec": 14.56, "theme": "paper" },
+    { "id": "benchmarks", "act": "climax", "startSec": 117.29, "durationSec": 25.76, "theme": "dark" },
+    { "id": "trylive", "act": "showcase", "startSec": 143.05, "durationSec": 15.44, "theme": "paper" },
+    { "id": "close", "act": "close", "startSec": 158.49, "durationSec": 11.36, "theme": "dark" }
+  ]
+}

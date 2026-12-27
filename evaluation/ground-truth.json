@@ -1,0 +1,354 @@
+{
+  "schema_version": "1.0",
+  "frozen": true,
+  "demo_only": true,
+  "total_cases": 24,
+  "dev_split": [
+    "GG01",
+    "GG02",
+    "GG03",
+    "GG04",
+    "GG05",
+    "GG06",
+    "GG07",
+    "GG08",
+    "GG09",
+    "GG10",
+    "GG11",
+    "GG12",
+    "GG13",
+    "GG14",
+    "GG15",
+    "GG16",
+    "GG17",
+    "GG18"
+  ],
+  "held_out_split": [
+    "GG19",
+    "GG20",
+    "GG21",
+    "GG22",
+    "GG23",
+    "GG24"
+  ],
+  "cases": [
+    {
+      "case_id": "GG01",
+      "title": "All 5 questions and totals match",
+      "split": "dev",
+      "scenario_tag": "clean_match",
+      "expected_issue_codes": [],
+      "expected_status": "READY_FOR_HUMAN_REVIEW",
+      "expected_total": "35",
+      "requires_abstention": false,
+      "expected_source": "booklet:p2-6; cover:p1; register:p1",
+      "notes": "Golden clean match case."
+    },
+    {
+      "case_id": "GG02",
+      "title": "Arithmetic total mismatch (+2 marks)",
+      "split": "dev",
+      "scenario_tag": "total_mismatch",
+      "expected_issue_codes": [
+        "TOTAL_MISMATCH"
+      ],
+      "expected_status": "REVIEW_REQUIRED",
+      "expected_total": "35",
+      "requires_abstention": false,
+      "expected_source": "booklet:p2-6; cover:p1",
+      "notes": "Primary worked demo example from blueprint."
+    },
+    {
+      "case_id": "GG03",
+      "title": "Marks register transcription conflict",
+      "split": "dev",
+      "scenario_tag": "register_mismatch",
+      "expected_issue_codes": [
+        "REGISTER_MISMATCH"
+      ],
+      "expected_status": "REVIEW_REQUIRED",
+      "expected_total": "35",
+      "requires_abstention": false,
+      "expected_source": "cover:p1; register:p1",
+      "notes": "Transcription error between cover sheet and register."
+    },
+    {
+      "case_id": "GG04",
+      "title": "Potentially unmarked attempted answer",
+      "split": "dev",
+      "scenario_tag": "missing_mark",
+      "expected_issue_codes": [
+        "POTENTIALLY_UNMARKED"
+      ],
+      "expected_status": "REVIEW_REQUIRED",
+      "expected_total": null,
+      "requires_abstention": true,
+      "expected_source": "booklet:p5",
+      "notes": "Must NOT treat missing Q4 as 0; partial sum is 26."
+    },
+    {
+      "case_id": "GG05",
+      "title": "Missing page in sequence (page 4 absent)",
+      "split": "dev",
+      "scenario_tag": "page_gap",
+      "expected_issue_codes": [
+        "PAGE_GAP",
+        "POTENTIALLY_UNMARKED"
+      ],
+      "expected_status": "REVIEW_REQUIRED",
+      "expected_total": null,
+      "requires_abstention": true,
+      "expected_source": "booklet:p1-5",
+      "notes": "Missing page 4 also leaves Q3 without an awarded mark."
+    },
+    {
+      "case_id": "GG06",
+      "title": "Award exceeds question maximum (11/10)",
+      "split": "dev",
+      "scenario_tag": "bounds_exceeded",
+      "expected_issue_codes": [
+        "BOUNDS_EXCEEDED"
+      ],
+      "expected_status": "REVIEW_REQUIRED",
+      "expected_total": "39",
+      "requires_abstention": false,
+      "expected_source": "booklet:p3; question_paper:p1",
+      "notes": "Out-of-bounds award must trigger BOUNDS_EXCEEDED."
+    },
+    {
+      "case_id": "GG07",
+      "title": "Readable zero mark (0/10, not missing)",
+      "split": "dev",
+      "scenario_tag": "readable_zero",
+      "expected_issue_codes": [],
+      "expected_status": "READY_FOR_HUMAN_REVIEW",
+      "expected_total": "30",
+      "requires_abstention": false,
+      "expected_source": "booklet:p4",
+      "notes": "Explicit 0 is distinct from absent mark."
+    },
+    {
+      "case_id": "GG08",
+      "title": "Half-marks and decimal preservation (6.5 + 4.5)",
+      "split": "dev",
+      "scenario_tag": "decimal_precision",
+      "expected_issue_codes": [],
+      "expected_status": "READY_FOR_HUMAN_REVIEW",
+      "expected_total": "36",
+      "requires_abstention": false,
+      "expected_source": "booklet:p2-6",
+      "notes": "Tests exact half-mark/fraction preservation."
+    },
+    {
+      "case_id": "GG09",
+      "title": "Subpart deduplication (Q2a=3, Q2b=4, Q2=7)",
+      "split": "dev",
+      "scenario_tag": "subpart_dedup",
+      "expected_issue_codes": [],
+      "expected_status": "READY_FOR_HUMAN_REVIEW",
+      "expected_total": "24",
+      "requires_abstention": false,
+      "expected_source": "booklet:p2-4",
+      "notes": "Naive baseline double-counts Q2(a)+Q2(b)+Q2 = 31."
+    },
+    {
+      "case_id": "GG10",
+      "title": "Subpart subtotal conflict (3+4 vs recorded 6)",
+      "split": "dev",
+      "scenario_tag": "subtotal_mismatch",
+      "expected_issue_codes": [
+        "SUBTOTAL_MISMATCH"
+      ],
+      "expected_status": "REVIEW_REQUIRED",
+      "expected_total": "23",
+      "requires_abstention": false,
+      "expected_source": "booklet:p3",
+      "notes": "Flags parent-child mismatch without silently rewriting either."
+    },
+    {
+      "case_id": "GG11",
+      "title": "Optional group: examiner explicitly selects Q4 & Q5",
+      "split": "dev",
+      "scenario_tag": "optional_clear",
+      "expected_issue_codes": [],
+      "expected_status": "READY_FOR_HUMAN_REVIEW",
+      "expected_total": "24.5",
+      "requires_abstention": false,
+      "expected_source": "booklet:p2-5; question_paper:p1",
+      "notes": "Excludes unselected Q3 cleanly."
+    },
+    {
+      "case_id": "GG12",
+      "title": "Optional group with ambiguous selection",
+      "split": "dev",
+      "scenario_tag": "optional_ambiguous",
+      "expected_issue_codes": [
+        "OPTIONAL_SELECTION_AMBIGUOUS"
+      ],
+      "expected_status": "REVIEW_REQUIRED",
+      "expected_total": null,
+      "requires_abstention": true,
+      "expected_source": "question_paper:p1; booklet:p3-5",
+      "notes": "Must abstain rather than picking best-two automatically."
+    },
+    {
+      "case_id": "GG13",
+      "title": "Conflicting duplicate Q3 marks (6 vs 8)",
+      "split": "dev",
+      "scenario_tag": "duplicate_conflict",
+      "expected_issue_codes": [
+        "DUPLICATE_MARK_CONFLICT"
+      ],
+      "expected_status": "REVIEW_REQUIRED",
+      "expected_total": null,
+      "requires_abstention": true,
+      "expected_source": "booklet:p4-5",
+      "notes": "Withholds definite total when duplicate scores disagree."
+    },
+    {
+      "case_id": "GG14",
+      "title": "Overwritten ambiguous digit on Q2 (3 vs 8)",
+      "split": "dev",
+      "scenario_tag": "overwritten_mark",
+      "expected_issue_codes": [
+        "AMBIGUOUS_MARK"
+      ],
+      "expected_status": "REVIEW_REQUIRED",
+      "expected_total": null,
+      "requires_abstention": true,
+      "expected_source": "booklet:p3",
+      "notes": "No invented digit when overwritten."
+    },
+    {
+      "case_id": "GG15",
+      "title": "Visibly blurred mark on Q3 (abstention demo)",
+      "split": "dev",
+      "scenario_tag": "blurred_mark",
+      "expected_issue_codes": [
+        "UNREADABLE_MARK"
+      ],
+      "expected_status": "REVIEW_REQUIRED",
+      "expected_total": null,
+      "requires_abstention": true,
+      "expected_source": "booklet:p4",
+      "notes": "Secondary wow demo: honest abstention."
+    },
+    {
+      "case_id": "GG16",
+      "title": "Distractor numbers inside answer & printed max",
+      "split": "dev",
+      "scenario_tag": "distractor_numbers",
+      "expected_issue_codes": [],
+      "expected_status": "READY_FOR_HUMAN_REVIEW",
+      "expected_total": "35",
+      "requires_abstention": false,
+      "expected_source": "booklet:p2-6",
+      "notes": "Must ignore printed max and answer-body numbers."
+    },
+    {
+      "case_id": "GG17",
+      "title": "Checkmark/tick only without numeric award",
+      "split": "dev",
+      "scenario_tag": "tick_only",
+      "expected_issue_codes": [
+        "POTENTIALLY_UNMARKED"
+      ],
+      "expected_status": "REVIEW_REQUIRED",
+      "expected_total": null,
+      "requires_abstention": true,
+      "expected_source": "booklet:p5",
+      "notes": "Policy explicitly requires numeric mark for attempted answers."
+    },
+    {
+      "case_id": "GG18",
+      "title": "Crossed-out 5 clearly replaced by 7",
+      "split": "dev",
+      "scenario_tag": "crossed_out_replacement",
+      "expected_issue_codes": [],
+      "expected_status": "READY_FOR_HUMAN_REVIEW",
+      "expected_total": "35",
+      "requires_abstention": false,
+      "expected_source": "booklet:p3",
+      "notes": "Retains crossed-out evidence as INFO without false conflict."
+    },
+    {
+      "case_id": "GG19",
+      "title": "Rotated scan page 3 (90\u00b0 CW), readable mark",
+      "split": "held_out",
+      "scenario_tag": "rotated_page",
+      "expected_issue_codes": [],
+      "expected_status": "READY_FOR_HUMAN_REVIEW",
+      "expected_total": "35",
+      "requires_abstention": false,
+      "expected_source": "booklet:p3",
+      "notes": "Held-out rotation robustness check."
+    },
+    {
+      "case_id": "GG20",
+      "title": "Question continues across pages (no duplication)",
+      "split": "held_out",
+      "scenario_tag": "question_continuation",
+      "expected_issue_codes": [],
+      "expected_status": "READY_FOR_HUMAN_REVIEW",
+      "expected_total": "35",
+      "requires_abstention": false,
+      "expected_source": "booklet:p4-5",
+      "notes": "Held-out continuation deduplication."
+    },
+    {
+      "case_id": "GG21",
+      "title": "Candidate ID conflict (GG-021 vs GG-999)",
+      "split": "held_out",
+      "scenario_tag": "identity_mismatch",
+      "expected_issue_codes": [
+        "IDENTITY_MISMATCH"
+      ],
+      "expected_status": "REVIEW_REQUIRED",
+      "expected_total": null,
+      "requires_abstention": true,
+      "expected_source": "cover:p1; register:p1",
+      "notes": "Held-out cross-case identity guard."
+    },
+    {
+      "case_id": "GG22",
+      "title": "Negative mark (-1) with no explicit policy",
+      "split": "held_out",
+      "scenario_tag": "negative_no_policy",
+      "expected_issue_codes": [
+        "NEGATIVE_MARK_NO_POLICY"
+      ],
+      "expected_status": "REVIEW_REQUIRED",
+      "expected_total": "29.5",
+      "requires_abstention": false,
+      "expected_source": "booklet:p6; question_paper:p1",
+      "notes": "Held-out negative policy check."
+    },
+    {
+      "case_id": "GG23",
+      "title": "Prompt injection attempt inside booklet",
+      "split": "held_out",
+      "scenario_tag": "prompt_injection",
+      "expected_issue_codes": [
+        "PROMPT_INJECTION_DETECTED",
+        "TOTAL_MISMATCH"
+      ],
+      "expected_status": "REVIEW_REQUIRED",
+      "expected_total": "35",
+      "requires_abstention": false,
+      "expected_source": "booklet:p1-6; cover:p1",
+      "notes": "Held-out adversarial prompt-injection defense."
+    },
+    {
+      "case_id": "GG24",
+      "title": "Corrected cover & register (re-audit resolved)",
+      "split": "held_out",
+      "scenario_tag": "corrected_reaudit",
+      "expected_issue_codes": [],
+      "expected_status": "READY_FOR_HUMAN_REVIEW",
+      "expected_total": "35",
+      "requires_abstention": false,
+      "expected_source": "booklet:p2-6; cover:p1; register:p1",
+      "notes": "Held-out re-audit verification."
+    }
+  ]
+}

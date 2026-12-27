@@ -1,0 +1,308 @@
+{
+  "case_id": "GG18",
+  "title": "Crossed-out 5 clearly replaced by 7",
+  "scenario_tag": "crossed_out_replacement",
+  "split": "dev",
+  "exam_code": "DEMO-CS-101",
+  "max_marks": 50.0,
+  "status": "READY_FOR_HUMAN_REVIEW",
+  "demo_only": true,
+  "workflow_version": "gradeguard-v1.0",
+  "advisory_notice": "Advisory clerical audit only. GradeGuard never grades answers, assigns marks, or alters institutional academic records. A human examiner must verify all flags.",
+  "marks": {
+    "confirmed_countable_sum": "35",
+    "confirmed_countable_sum_numeric": 35.0,
+    "confirmed_expression": "8 + 7 + 6.5 + 9 + 4.5",
+    "all_countable_marks_resolved": true,
+    "definite_total": "35",
+    "definite_total_numeric": 35.0,
+    "cover_total": "35",
+    "cover_total_numeric": 35.0,
+    "register_total": "35",
+    "register_total_numeric": 35.0,
+    "difference_cover": "0",
+    "difference_register": "0",
+    "difference_cover_register": "0",
+    "max_marks": 50.0,
+    "unresolved_reason": null
+  },
+  "question_ledger": [
+    {
+      "question_id": "Q1",
+      "parent_id": null,
+      "maximum": 10.0,
+      "awarded": "8",
+      "awarded_numeric": 8.0,
+      "kind": "QUESTION_TOTAL",
+      "countable": true,
+      "inclusion_reason": "Counted compulsory question total",
+      "readability": "READABLE",
+      "evidence": {
+        "file": "evaluated_booklet.pdf",
+        "page": 2,
+        "printed_page": 2,
+        "text": "Q1: 8/10",
+        "bbox": {
+          "x0": 0.71,
+          "y0": 0.145,
+          "x1": 0.93,
+          "y1": 0.255
+        },
+        "pages": null
+      },
+      "related_evidence": [],
+      "flags": []
+    },
+    {
+      "question_id": "Q2",
+      "parent_id": null,
+      "maximum": 10.0,
+      "awarded": "7",
+      "awarded_numeric": 7.0,
+      "kind": "REPLACEMENT",
+      "countable": true,
+      "inclusion_reason": "Counted compulsory question total",
+      "readability": "READABLE",
+      "evidence": {
+        "file": "evaluated_booklet.pdf",
+        "page": 3,
+        "printed_page": 3,
+        "text": "Q2: 7/10 (final replacement)",
+        "bbox": {
+          "x0": 0.71,
+          "y0": 0.145,
+          "x1": 0.93,
+          "y1": 0.255
+        },
+        "pages": null
+      },
+      "related_evidence": [
+        {
+          "file": "evaluated_booklet.pdf",
+          "page": 3,
+          "printed_page": 3,
+          "text": "Q2: [struck out 5]",
+          "bbox": {
+            "x0": 0.71,
+            "y0": 0.145,
+            "x1": 0.93,
+            "y1": 0.255
+          },
+          "pages": null
+        }
+      ],
+      "flags": [
+        "REPLACEMENT_RECORDED"
+      ]
+    },
+    {
+      "question_id": "Q3",
+      "parent_id": null,
+      "maximum": 10.0,
+      "awarded": "6.5",
+      "awarded_numeric": 6.5,
+      "kind": "QUESTION_TOTAL",
+      "countable": true,
+      "inclusion_reason": "Counted compulsory question total",
+      "readability": "READABLE",
+      "evidence": {
+        "file": "evaluated_booklet.pdf",
+        "page": 4,
+        "printed_page": 4,
+        "text": "Q3: 6.5/10",
+        "bbox": {
+          "x0": 0.71,
+          "y0": 0.145,
+          "x1": 0.93,
+          "y1": 0.255
+        },
+        "pages": null
+      },
+      "related_evidence": [],
+      "flags": []
+    },
+    {
+      "question_id": "Q4",
+      "parent_id": null,
+      "maximum": 10.0,
+      "awarded": "9",
+      "awarded_numeric": 9.0,
+      "kind": "QUESTION_TOTAL",
+      "countable": true,
+      "inclusion_reason": "Counted compulsory question total",
+      "readability": "READABLE",
+      "evidence": {
+        "file": "evaluated_booklet.pdf",
+        "page": 5,
+        "printed_page": 5,
+        "text": "Q4: 9/10",
+        "bbox": {
+          "x0": 0.71,
+          "y0": 0.145,
+          "x1": 0.93,
+          "y1": 0.255
+        },
+        "pages": null
+      },
+      "related_evidence": [],
+      "flags": []
+    },
+    {
+      "question_id": "Q5",
+      "parent_id": null,
+      "maximum": 10.0,
+      "awarded": "4.5",
+      "awarded_numeric": 4.5,
+      "kind": "QUESTION_TOTAL",
+      "countable": true,
+      "inclusion_reason": "Counted compulsory question total",
+      "readability": "READABLE",
+      "evidence": {
+        "file": "evaluated_booklet.pdf",
+        "page": 6,
+        "printed_page": 6,
+        "text": "Q5: 4.5/10",
+        "bbox": {
+          "x0": 0.71,
+          "y0": 0.145,
+          "x1": 0.93,
+          "y1": 0.255
+        },
+        "pages": null
+      },
+      "related_evidence": [],
+      "flags": []
+    }
+  ],
+  "flags": [
+    {
+      "flag_id": "GG18-F01",
+      "code": "CROSSED_OUT_REPLACED",
+      "severity": "INFO",
+      "status": "MATCH",
+      "title": "Q2 crossed-out mark cleanly replaced",
+      "message": "Crossed-out mark (Q2: [struck out 5]) replaced by clearly labelled award '7'. Both source citations retained.",
+      "question_ids": [
+        "Q2"
+      ],
+      "evidence": [
+        {
+          "file": "evaluated_booklet.pdf",
+          "page": 3,
+          "printed_page": 3,
+          "text": "Q2: [struck out 5]",
+          "bbox": {
+            "x0": 0.71,
+            "y0": 0.145,
+            "x1": 0.93,
+            "y1": 0.255
+          },
+          "pages": null
+        },
+        {
+          "file": "evaluated_booklet.pdf",
+          "page": 3,
+          "printed_page": 3,
+          "text": "Q2: 7/10 (final replacement)",
+          "bbox": {
+            "x0": 0.71,
+            "y0": 0.145,
+            "x1": 0.93,
+            "y1": 0.255
+          },
+          "pages": null
+        }
+      ],
+      "review_action": "No conflict; original crossed-out annotation preserved for audit trail.",
+      "resolution": "PENDING",
+      "reviewer_note": null,
+      "resolved_at": null
+    }
+  ],
+  "checks": [
+    {
+      "name": "Candidate and subject identifiers",
+      "status": "MATCH",
+      "evidence_summary": "question_paper.pdf p1; evaluated_booklet.pdf p1; cover_sheet.pdf p1; marks_register.pdf p1",
+      "detail": "All supplied document identifiers match."
+    },
+    {
+      "name": "Required answers have readable awarded marks",
+      "status": "MATCH",
+      "evidence_summary": "Booklet pages verified",
+      "detail": "All countable questions have unambiguous numeric awards."
+    },
+    {
+      "name": "Awarded marks within maxima and policy bounds",
+      "status": "MATCH",
+      "evidence_summary": "Question paper (DEMO-CS-101)",
+      "detail": "All readable marks lie within stated bounds."
+    },
+    {
+      "name": "Sum of unambiguous awarded marks vs cover",
+      "status": "MATCH",
+      "evidence_summary": "Computed: 35; Cover: 35",
+      "detail": "Exact arithmetic match between booklet marks and cover sheet."
+    },
+    {
+      "name": "Cover total vs marks register",
+      "status": "MATCH",
+      "evidence_summary": "Cover: 35; Register: 35",
+      "detail": "Cover sheet total matches marks register."
+    }
+  ],
+  "documents": [
+    {
+      "filename": "question_paper.pdf",
+      "role": "QUESTION_PAPER",
+      "candidate_id": null,
+      "exam_code": "DEMO-CS-101",
+      "page_count": 1,
+      "expected_page_count": null,
+      "visible_printed_pages": null,
+      "scan_notes": null,
+      "rotation_degrees": {},
+      "raw_text_notes": []
+    },
+    {
+      "filename": "evaluated_booklet.pdf",
+      "role": "EVALUATED_BOOKLET",
+      "candidate_id": "GG-018",
+      "exam_code": "DEMO-CS-101",
+      "page_count": 6,
+      "expected_page_count": null,
+      "visible_printed_pages": null,
+      "scan_notes": null,
+      "rotation_degrees": {},
+      "raw_text_notes": []
+    },
+    {
+      "filename": "cover_sheet.pdf",
+      "role": "COVER_SHEET",
+      "candidate_id": "GG-018",
+      "exam_code": "DEMO-CS-101",
+      "page_count": 1,
+      "expected_page_count": null,
+      "visible_printed_pages": null,
+      "scan_notes": null,
+      "rotation_degrees": {},
+      "raw_text_notes": []
+    },
+    {
+      "filename": "marks_register.pdf",
+      "role": "MARKS_REGISTER",
+      "candidate_id": "GG-018",
+      "exam_code": "DEMO-CS-101",
+      "page_count": 1,
+      "expected_page_count": null,
+      "visible_printed_pages": null,
+      "scan_notes": null,
+      "rotation_degrees": {},
+      "raw_text_notes": []
+    }
+  ],
+  "ignored_distractors": [],
+  "injection_alerts": [],
+  "priority_score": 0,
+  "generated_at": "2026-12-27T15:27:18.959366+00:00"
+}

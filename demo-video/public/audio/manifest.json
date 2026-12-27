@@ -1,0 +1,65 @@
+{
+  "hook": {
+    "index": 1,
+    "file": "audio/vo-hook.mp3",
+    "audioDurationSec": 20.256,
+    "sceneDurationSec": 21.16,
+    "text": "One missed answer, a misadded total, or a cover-sheet typo can change a student's result. Normal OCR just reads raw numbers, and chatbots try to grade answers. GradeGuard AI does something smarter: it audits already-evaluated exam paperwork with proof."
+  },
+  "reveal": {
+    "index": 2,
+    "file": "audio/vo-reveal.mp3",
+    "audioDurationSec": 20.04,
+    "sceneDurationSec": 20.94,
+    "text": "Meet GradeGuard AI \u2014 built for BharatGen Patram Innovision Track 1. Patram 1.5 reads messy scanned answer booklets, cover sheets, and marks registers, then hands every extracted mark to our deterministic audit desk. Zero guesswork, zero silent edits."
+  },
+  "playground": {
+    "index": 3,
+    "file": "audio/vo-playground.mp3",
+    "audioDurationSec": 15.384,
+    "sceneDurationSec": 16.28,
+    "text": "First, inside the real BharatGen Playground, our no-code Patram 1.5 workflow splits booklets cleanly, extracts every mark including half-marks, runs free deterministic checks, and routes conflicts to Examiner Review."
+  },
+  "mismatch": {
+    "index": 4,
+    "file": "audio/vo-mismatch.mp3",
+    "audioDurationSec": 23.232,
+    "sceneDurationSec": 24.13,
+    "text": "Look at case GG02 in our live Audit Desk. Eight plus seven plus six point five plus nine plus four point five equals thirty-five. Yet the cover sheet and register both record thirty-three. Click any question bar, and GradeGuard highlights the exact source page side-by-side with the cover sheet."
+  },
+  "abstention": {
+    "index": 5,
+    "file": "audio/vo-abstention.mp3",
+    "audioDurationSec": 19.32,
+    "sceneDurationSec": 20.22,
+    "text": "Now look at what sets GradeGuard apart: honest abstention. In GG15, question three is visibly blurred. Instead of guessing a score, Patram flags it illegible, GradeGuard pauses the final total at twenty-eight point five, and routes the booklet for human review."
+  },
+  "defense": {
+    "index": 6,
+    "file": "audio/vo-defense.mp3",
+    "audioDurationSec": 13.656,
+    "sceneDurationSec": 14.56,
+    "text": "It handles real-world traps too: subpart deduplication without double-counting, optional group rules, candidate ID mismatches, and even adversarial prompt-injection notes hidden inside the booklet."
+  },
+  "benchmarks": {
+    "index": 7,
+    "file": "audio/vo-benchmarks.mp3",
+    "audioDurationSec": 24.864,
+    "sceneDurationSec": 25.76,
+    "text": "We tested all twenty-four synthetic cases against a frozen manifest. In live BharatGen Playground runs, Patram 1.5 scored thirteen out of fifteen, with two honest findings documented openly. Our deterministic engine passes twenty-four out of twenty-four with zero false-clears \u2014 compared to just seven out of twenty-four for a naive baseline."
+  },
+  "trylive": {
+    "index": 8,
+    "file": "audio/vo-trylive.mp3",
+    "audioDurationSec": 14.544,
+    "sceneDurationSec": 15.44,
+    "text": "And it is a real product you can run right now: drag and drop your own exam PDFs, import Patram Playground results, or download printable PDF, CSV, and JSON audit reports in one click."
+  },
+  "close": {
+    "index": 9,
+    "file": "audio/vo-close.mp3",
+    "audioDurationSec": 10.464,
+    "sceneDurationSec": 11.36,
+    "text": "GradeGuard AI. Every answer accounted for. Every mark traceable. Human examiners always stay in control."
+  }
+}

@@ -1,0 +1,317 @@
+{
+  "case_id": "GG10",
+  "title": "Subpart subtotal conflict (3+4 vs recorded 6)",
+  "scenario_tag": "subtotal_mismatch",
+  "split": "dev",
+  "demo_only": true,
+  "description": "Q2 subparts sum to 7 (3+4), but the recorded Q2 subtotal says 6.",
+  "documents": [
+    {
+      "filename": "question_paper.pdf",
+      "role": "QUESTION_PAPER",
+      "candidate_id": null,
+      "exam_code": "DEMO-CS-201",
+      "page_count": 1,
+      "expected_page_count": null,
+      "visible_printed_pages": null,
+      "scan_notes": null,
+      "rotation_degrees": {},
+      "raw_text_notes": []
+    },
+    {
+      "filename": "evaluated_booklet.pdf",
+      "role": "EVALUATED_BOOKLET",
+      "candidate_id": "GG-010",
+      "exam_code": "DEMO-CS-201",
+      "page_count": 4,
+      "expected_page_count": null,
+      "visible_printed_pages": null,
+      "scan_notes": null,
+      "rotation_degrees": {},
+      "raw_text_notes": []
+    },
+    {
+      "filename": "cover_sheet.pdf",
+      "role": "COVER_SHEET",
+      "candidate_id": "GG-010",
+      "exam_code": "DEMO-CS-201",
+      "page_count": 1,
+      "expected_page_count": null,
+      "visible_printed_pages": null,
+      "scan_notes": null,
+      "rotation_degrees": {},
+      "raw_text_notes": []
+    },
+    {
+      "filename": "marks_register.pdf",
+      "role": "MARKS_REGISTER",
+      "candidate_id": "GG-010",
+      "exam_code": "DEMO-CS-201",
+      "page_count": 1,
+      "expected_page_count": null,
+      "visible_printed_pages": null,
+      "scan_notes": null,
+      "rotation_degrees": {},
+      "raw_text_notes": []
+    }
+  ],
+  "question_paper": {
+    "exam_code": "DEMO-CS-201",
+    "exam_title": "DEMO ONLY — Subparts Examination",
+    "max_marks": 30.0,
+    "negative_marking_allowed": false,
+    "numeric_mark_required_for_attempt": true,
+    "questions": [
+      {
+        "question_id": "Q1",
+        "parent_id": null,
+        "maximum": 10.0,
+        "compulsory": true,
+        "optional_group_id": null,
+        "subparts": [],
+        "requires_subpart_marks": false,
+        "evidence": {
+          "file": "question_paper.pdf",
+          "page": 1,
+          "printed_page": 1,
+          "text": "Q1 (10 marks)",
+          "bbox": null,
+          "pages": null
+        }
+      },
+      {
+        "question_id": "Q2",
+        "parent_id": null,
+        "maximum": 10.0,
+        "compulsory": true,
+        "optional_group_id": null,
+        "subparts": [
+          "Q2(a)",
+          "Q2(b)"
+        ],
+        "requires_subpart_marks": false,
+        "evidence": {
+          "file": "question_paper.pdf",
+          "page": 1,
+          "printed_page": 1,
+          "text": "Q2 (10 marks): (a) 5, (b) 5",
+          "bbox": null,
+          "pages": null
+        }
+      },
+      {
+        "question_id": "Q2(a)",
+        "parent_id": "Q2",
+        "maximum": 5.0,
+        "compulsory": true,
+        "optional_group_id": null,
+        "subparts": [],
+        "requires_subpart_marks": false,
+        "evidence": {
+          "file": "question_paper.pdf",
+          "page": 1,
+          "printed_page": 1,
+          "text": "Q2(a) (5 marks)",
+          "bbox": null,
+          "pages": null
+        }
+      },
+      {
+        "question_id": "Q2(b)",
+        "parent_id": "Q2",
+        "maximum": 5.0,
+        "compulsory": true,
+        "optional_group_id": null,
+        "subparts": [],
+        "requires_subpart_marks": false,
+        "evidence": {
+          "file": "question_paper.pdf",
+          "page": 1,
+          "printed_page": 1,
+          "text": "Q2(b) (5 marks)",
+          "bbox": null,
+          "pages": null
+        }
+      },
+      {
+        "question_id": "Q3",
+        "parent_id": null,
+        "maximum": 10.0,
+        "compulsory": true,
+        "optional_group_id": null,
+        "subparts": [],
+        "requires_subpart_marks": false,
+        "evidence": {
+          "file": "question_paper.pdf",
+          "page": 1,
+          "printed_page": 1,
+          "text": "Q3 (10 marks)",
+          "bbox": null,
+          "pages": null
+        }
+      }
+    ],
+    "optional_groups": []
+  },
+  "observations": [
+    {
+      "obs_id": "o1",
+      "question_id": "Q1",
+      "value": "8",
+      "raw_label": "Q1: 8/10",
+      "kind": "QUESTION_TOTAL",
+      "readability": "READABLE",
+      "selected_for_counting": null,
+      "attempted": true,
+      "continues_from_obs_id": null,
+      "replaces_obs_id": null,
+      "candidate_values": [],
+      "evidence": {
+        "file": "evaluated_booklet.pdf",
+        "page": 2,
+        "printed_page": 2,
+        "text": "Q1: 8/10",
+        "bbox": {
+          "x0": 0.71,
+          "y0": 0.145,
+          "x1": 0.93,
+          "y1": 0.255
+        },
+        "pages": null
+      }
+    },
+    {
+      "obs_id": "o2a",
+      "question_id": "Q2(a)",
+      "value": "3",
+      "raw_label": "Q2(a): 3/5",
+      "kind": "COMPONENT",
+      "readability": "READABLE",
+      "selected_for_counting": null,
+      "attempted": true,
+      "continues_from_obs_id": null,
+      "replaces_obs_id": null,
+      "candidate_values": [],
+      "evidence": {
+        "file": "evaluated_booklet.pdf",
+        "page": 3,
+        "printed_page": 3,
+        "text": "Q2(a): 3/5",
+        "bbox": {
+          "x0": 0.71,
+          "y0": 0.145,
+          "x1": 0.93,
+          "y1": 0.255
+        },
+        "pages": null
+      }
+    },
+    {
+      "obs_id": "o2b",
+      "question_id": "Q2(b)",
+      "value": "4",
+      "raw_label": "Q2(b): 4/5",
+      "kind": "COMPONENT",
+      "readability": "READABLE",
+      "selected_for_counting": null,
+      "attempted": true,
+      "continues_from_obs_id": null,
+      "replaces_obs_id": null,
+      "candidate_values": [],
+      "evidence": {
+        "file": "evaluated_booklet.pdf",
+        "page": 3,
+        "printed_page": 3,
+        "text": "Q2(b): 4/5",
+        "bbox": {
+          "x0": 0.71,
+          "y0": 0.145,
+          "x1": 0.93,
+          "y1": 0.255
+        },
+        "pages": null
+      }
+    },
+    {
+      "obs_id": "o2",
+      "question_id": "Q2",
+      "value": "6",
+      "raw_label": "Q2 Total: 6/10",
+      "kind": "QUESTION_TOTAL",
+      "readability": "READABLE",
+      "selected_for_counting": null,
+      "attempted": true,
+      "continues_from_obs_id": null,
+      "replaces_obs_id": null,
+      "candidate_values": [],
+      "evidence": {
+        "file": "evaluated_booklet.pdf",
+        "page": 3,
+        "printed_page": 3,
+        "text": "Q2 Total: 6/10",
+        "bbox": {
+          "x0": 0.71,
+          "y0": 0.145,
+          "x1": 0.93,
+          "y1": 0.255
+        },
+        "pages": null
+      }
+    },
+    {
+      "obs_id": "o3",
+      "question_id": "Q3",
+      "value": "9",
+      "raw_label": "Q3: 9/10",
+      "kind": "QUESTION_TOTAL",
+      "readability": "READABLE",
+      "selected_for_counting": null,
+      "attempted": true,
+      "continues_from_obs_id": null,
+      "replaces_obs_id": null,
+      "candidate_values": [],
+      "evidence": {
+        "file": "evaluated_booklet.pdf",
+        "page": 4,
+        "printed_page": 4,
+        "text": "Q3: 9/10",
+        "bbox": {
+          "x0": 0.71,
+          "y0": 0.145,
+          "x1": 0.93,
+          "y1": 0.255
+        },
+        "pages": null
+      }
+    }
+  ],
+  "cover_total": "23",
+  "cover_evidence": {
+    "file": "cover_sheet.pdf",
+    "page": 1,
+    "printed_page": 1,
+    "text": "Declared Total: 23/30",
+    "bbox": {
+      "x0": 0.6,
+      "y0": 0.74,
+      "x1": 0.9,
+      "y1": 0.83
+    },
+    "pages": null
+  },
+  "register_total": "23",
+  "register_evidence": {
+    "file": "marks_register.pdf",
+    "page": 1,
+    "printed_page": 1,
+    "text": "GG-010: Recorded 23/30",
+    "bbox": {
+      "x0": 0.67,
+      "y0": 0.35,
+      "x1": 0.86,
+      "y1": 0.44
+    },
+    "pages": null
+  },
+  "revision_note": null
+}

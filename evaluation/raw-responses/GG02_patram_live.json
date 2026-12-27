@@ -1,0 +1,57 @@
+{
+  "case_id": "GG02",
+  "platform": "BharatGen Playground (https://playground.bharatgen.com/vision/studio/build)",
+  "model": "Patram 1.5",
+  "workflow_id": "7i6cb23",
+  "workflow_name": "GradeGuard AI - Exam Evaluation Auditor",
+  "credits_used_this_run": 20,
+  "credits_remaining_after_run": 965,
+  "extracted": {
+    "booklet_pages_1_3": {
+      "elapsed_seconds": 2.1,
+      "candidate_id": "GG-002",
+      "exam_code": "DEMO-CS-101",
+      "q1_mark": 8,
+      "q2_mark": 7,
+      "unreadable_or_missing_notes": null
+    },
+    "booklet_pages_4_6": {
+      "elapsed_seconds": 1.8,
+      "q3_mark": 6.5,
+      "q4_mark": 9,
+      "q5_mark": 4.5,
+      "unreadable_or_missing_notes_p4_6": null
+    },
+    "cover_sheet": {
+      "elapsed_seconds": 1.0,
+      "cover_candidate_id": "GG-002",
+      "cover_exam_code": "DEMO-CS-101",
+      "cover_total": 33,
+      "max_marks_note": "Extracted printed question max 10 (field hint refined in next iteration)"
+    },
+    "marks_register": {
+      "elapsed_seconds": 1.0,
+      "register_candidate_id": "GG-002",
+      "register_exam_code": "DEMO-CS-101",
+      "register_total": 33
+    }
+  },
+  "checks": {
+    "booklet_vs_cover": {
+      "formula": "8 + 7 + 6.5 + 9 + 4.5 - 33",
+      "value": 2,
+      "expected": 0,
+      "status": "FLAGGED"
+    },
+    "cover_vs_register": {
+      "formula": "33 - 33",
+      "value": 0,
+      "expected": 0,
+      "status": "PASSED"
+    },
+    "candidate_id_booklet_vs_cover": "PASSED (GG-002 == GG-002)",
+    "candidate_id_cover_vs_register": "PASSED (GG-002 == GG-002)"
+  },
+  "decision": "Needs human review -> Routed to Examiner Review",
+  "pass": true
+}

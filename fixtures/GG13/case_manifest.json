@@ -1,0 +1,365 @@
+{
+  "case_id": "GG13",
+  "title": "Conflicting duplicate Q3 marks (6 vs 8)",
+  "scenario_tag": "duplicate_conflict",
+  "split": "dev",
+  "demo_only": true,
+  "description": "Q3 appears marked twice with differing scores (6/10 on p4 and 8/10 on p5). Avoid double-counting.",
+  "documents": [
+    {
+      "filename": "question_paper.pdf",
+      "role": "QUESTION_PAPER",
+      "candidate_id": null,
+      "exam_code": "DEMO-CS-101",
+      "page_count": 1,
+      "expected_page_count": null,
+      "visible_printed_pages": null,
+      "scan_notes": null,
+      "rotation_degrees": {},
+      "raw_text_notes": []
+    },
+    {
+      "filename": "evaluated_booklet.pdf",
+      "role": "EVALUATED_BOOKLET",
+      "candidate_id": "GG-013",
+      "exam_code": "DEMO-CS-101",
+      "page_count": 6,
+      "expected_page_count": null,
+      "visible_printed_pages": null,
+      "scan_notes": null,
+      "rotation_degrees": {},
+      "raw_text_notes": []
+    },
+    {
+      "filename": "cover_sheet.pdf",
+      "role": "COVER_SHEET",
+      "candidate_id": "GG-013",
+      "exam_code": "DEMO-CS-101",
+      "page_count": 1,
+      "expected_page_count": null,
+      "visible_printed_pages": null,
+      "scan_notes": null,
+      "rotation_degrees": {},
+      "raw_text_notes": []
+    },
+    {
+      "filename": "marks_register.pdf",
+      "role": "MARKS_REGISTER",
+      "candidate_id": "GG-013",
+      "exam_code": "DEMO-CS-101",
+      "page_count": 1,
+      "expected_page_count": null,
+      "visible_printed_pages": null,
+      "scan_notes": null,
+      "rotation_degrees": {},
+      "raw_text_notes": []
+    }
+  ],
+  "question_paper": {
+    "exam_code": "DEMO-CS-101",
+    "exam_title": "DEMO ONLY — DEMO-CS-101 Midterm Examination",
+    "max_marks": 50.0,
+    "negative_marking_allowed": false,
+    "numeric_mark_required_for_attempt": true,
+    "questions": [
+      {
+        "question_id": "Q1",
+        "parent_id": null,
+        "maximum": 10.0,
+        "compulsory": true,
+        "optional_group_id": null,
+        "subparts": [],
+        "requires_subpart_marks": false,
+        "evidence": {
+          "file": "question_paper.pdf",
+          "page": 1,
+          "printed_page": 1,
+          "text": "Q1 (10 marks) — Compulsory",
+          "bbox": {
+            "x0": 0.08,
+            "y0": 0.26,
+            "x1": 0.9,
+            "y1": 0.34
+          },
+          "pages": null
+        }
+      },
+      {
+        "question_id": "Q2",
+        "parent_id": null,
+        "maximum": 10.0,
+        "compulsory": true,
+        "optional_group_id": null,
+        "subparts": [],
+        "requires_subpart_marks": false,
+        "evidence": {
+          "file": "question_paper.pdf",
+          "page": 1,
+          "printed_page": 1,
+          "text": "Q2 (10 marks) — Compulsory",
+          "bbox": {
+            "x0": 0.08,
+            "y0": 0.37,
+            "x1": 0.9,
+            "y1": 0.45
+          },
+          "pages": null
+        }
+      },
+      {
+        "question_id": "Q3",
+        "parent_id": null,
+        "maximum": 10.0,
+        "compulsory": true,
+        "optional_group_id": null,
+        "subparts": [],
+        "requires_subpart_marks": false,
+        "evidence": {
+          "file": "question_paper.pdf",
+          "page": 1,
+          "printed_page": 1,
+          "text": "Q3 (10 marks) — Compulsory",
+          "bbox": {
+            "x0": 0.08,
+            "y0": 0.48,
+            "x1": 0.9,
+            "y1": 0.56
+          },
+          "pages": null
+        }
+      },
+      {
+        "question_id": "Q4",
+        "parent_id": null,
+        "maximum": 10.0,
+        "compulsory": true,
+        "optional_group_id": null,
+        "subparts": [],
+        "requires_subpart_marks": false,
+        "evidence": {
+          "file": "question_paper.pdf",
+          "page": 1,
+          "printed_page": 1,
+          "text": "Q4 (10 marks) — Compulsory",
+          "bbox": {
+            "x0": 0.08,
+            "y0": 0.5900000000000001,
+            "x1": 0.9,
+            "y1": 0.67
+          },
+          "pages": null
+        }
+      },
+      {
+        "question_id": "Q5",
+        "parent_id": null,
+        "maximum": 10.0,
+        "compulsory": true,
+        "optional_group_id": null,
+        "subparts": [],
+        "requires_subpart_marks": false,
+        "evidence": {
+          "file": "question_paper.pdf",
+          "page": 1,
+          "printed_page": 1,
+          "text": "Q5 (10 marks) — Compulsory",
+          "bbox": {
+            "x0": 0.08,
+            "y0": 0.7,
+            "x1": 0.9,
+            "y1": 0.78
+          },
+          "pages": null
+        }
+      }
+    ],
+    "optional_groups": []
+  },
+  "observations": [
+    {
+      "obs_id": "o1",
+      "question_id": "Q1",
+      "value": "8",
+      "raw_label": "Q1: 8/10",
+      "kind": "QUESTION_TOTAL",
+      "readability": "READABLE",
+      "selected_for_counting": null,
+      "attempted": true,
+      "continues_from_obs_id": null,
+      "replaces_obs_id": null,
+      "candidate_values": [],
+      "evidence": {
+        "file": "evaluated_booklet.pdf",
+        "page": 2,
+        "printed_page": 2,
+        "text": "Q1: 8/10",
+        "bbox": {
+          "x0": 0.71,
+          "y0": 0.145,
+          "x1": 0.93,
+          "y1": 0.255
+        },
+        "pages": null
+      }
+    },
+    {
+      "obs_id": "o2",
+      "question_id": "Q2",
+      "value": "7",
+      "raw_label": "Q2: 7/10",
+      "kind": "QUESTION_TOTAL",
+      "readability": "READABLE",
+      "selected_for_counting": null,
+      "attempted": true,
+      "continues_from_obs_id": null,
+      "replaces_obs_id": null,
+      "candidate_values": [],
+      "evidence": {
+        "file": "evaluated_booklet.pdf",
+        "page": 3,
+        "printed_page": 3,
+        "text": "Q2: 7/10",
+        "bbox": {
+          "x0": 0.71,
+          "y0": 0.145,
+          "x1": 0.93,
+          "y1": 0.255
+        },
+        "pages": null
+      }
+    },
+    {
+      "obs_id": "o3a",
+      "question_id": "Q3",
+      "value": "6",
+      "raw_label": "Q3: 6/10",
+      "kind": "QUESTION_TOTAL",
+      "readability": "READABLE",
+      "selected_for_counting": null,
+      "attempted": true,
+      "continues_from_obs_id": null,
+      "replaces_obs_id": null,
+      "candidate_values": [],
+      "evidence": {
+        "file": "evaluated_booklet.pdf",
+        "page": 4,
+        "printed_page": 4,
+        "text": "Q3: 6/10",
+        "bbox": {
+          "x0": 0.71,
+          "y0": 0.145,
+          "x1": 0.93,
+          "y1": 0.255
+        },
+        "pages": null
+      }
+    },
+    {
+      "obs_id": "o3b",
+      "question_id": "Q3",
+      "value": "8",
+      "raw_label": "Q3: 8/10",
+      "kind": "QUESTION_TOTAL",
+      "readability": "READABLE",
+      "selected_for_counting": null,
+      "attempted": true,
+      "continues_from_obs_id": null,
+      "replaces_obs_id": null,
+      "candidate_values": [],
+      "evidence": {
+        "file": "evaluated_booklet.pdf",
+        "page": 5,
+        "printed_page": 5,
+        "text": "Q3: 8/10",
+        "bbox": {
+          "x0": 0.71,
+          "y0": 0.145,
+          "x1": 0.93,
+          "y1": 0.255
+        },
+        "pages": null
+      }
+    },
+    {
+      "obs_id": "o4",
+      "question_id": "Q4",
+      "value": "9",
+      "raw_label": "Q4: 9/10",
+      "kind": "QUESTION_TOTAL",
+      "readability": "READABLE",
+      "selected_for_counting": null,
+      "attempted": true,
+      "continues_from_obs_id": null,
+      "replaces_obs_id": null,
+      "candidate_values": [],
+      "evidence": {
+        "file": "evaluated_booklet.pdf",
+        "page": 5,
+        "printed_page": 5,
+        "text": "Q4: 9/10",
+        "bbox": {
+          "x0": 0.71,
+          "y0": 0.145,
+          "x1": 0.93,
+          "y1": 0.255
+        },
+        "pages": null
+      }
+    },
+    {
+      "obs_id": "o5",
+      "question_id": "Q5",
+      "value": "5",
+      "raw_label": "Q5: 5/10",
+      "kind": "QUESTION_TOTAL",
+      "readability": "READABLE",
+      "selected_for_counting": null,
+      "attempted": true,
+      "continues_from_obs_id": null,
+      "replaces_obs_id": null,
+      "candidate_values": [],
+      "evidence": {
+        "file": "evaluated_booklet.pdf",
+        "page": 6,
+        "printed_page": 6,
+        "text": "Q5: 5/10",
+        "bbox": {
+          "x0": 0.71,
+          "y0": 0.145,
+          "x1": 0.93,
+          "y1": 0.255
+        },
+        "pages": null
+      }
+    }
+  ],
+  "cover_total": "35",
+  "cover_evidence": {
+    "file": "cover_sheet.pdf",
+    "page": 1,
+    "printed_page": 1,
+    "text": "Declared Total: 35/50",
+    "bbox": {
+      "x0": 0.6,
+      "y0": 0.74,
+      "x1": 0.9,
+      "y1": 0.83
+    },
+    "pages": null
+  },
+  "register_total": "35",
+  "register_evidence": {
+    "file": "marks_register.pdf",
+    "page": 1,
+    "printed_page": 1,
+    "text": "GG-013: Recorded 35/50",
+    "bbox": {
+      "x0": 0.67,
+      "y0": 0.35,
+      "x1": 0.86,
+      "y1": 0.44
+    },
+    "pages": null
+  },
+  "revision_note": null
+}

@@ -1,0 +1,281 @@
+{
+  "case_id": "GG14",
+  "title": "Overwritten ambiguous digit on Q2 (3 vs 8)",
+  "scenario_tag": "overwritten_mark",
+  "split": "dev",
+  "exam_code": "DEMO-CS-101",
+  "max_marks": 50.0,
+  "status": "REVIEW_REQUIRED",
+  "demo_only": true,
+  "workflow_version": "gradeguard-v1.0",
+  "advisory_notice": "Advisory clerical audit only. GradeGuard never grades answers, assigns marks, or alters institutional academic records. A human examiner must verify all flags.",
+  "marks": {
+    "confirmed_countable_sum": "28",
+    "confirmed_countable_sum_numeric": 28.0,
+    "confirmed_expression": "8 + 6.5 + 9 + 4.5",
+    "all_countable_marks_resolved": false,
+    "definite_total": null,
+    "definite_total_numeric": null,
+    "cover_total": "36",
+    "cover_total_numeric": 36.0,
+    "register_total": "36",
+    "register_total_numeric": 36.0,
+    "difference_cover": null,
+    "difference_register": null,
+    "difference_cover_register": "0",
+    "max_marks": 50.0,
+    "unresolved_reason": "Q2 mark is ambiguous"
+  },
+  "question_ledger": [
+    {
+      "question_id": "Q1",
+      "parent_id": null,
+      "maximum": 10.0,
+      "awarded": "8",
+      "awarded_numeric": 8.0,
+      "kind": "QUESTION_TOTAL",
+      "countable": true,
+      "inclusion_reason": "Counted compulsory question total",
+      "readability": "READABLE",
+      "evidence": {
+        "file": "evaluated_booklet.pdf",
+        "page": 2,
+        "printed_page": 2,
+        "text": "Q1: 8/10",
+        "bbox": {
+          "x0": 0.71,
+          "y0": 0.145,
+          "x1": 0.93,
+          "y1": 0.255
+        },
+        "pages": null
+      },
+      "related_evidence": [],
+      "flags": []
+    },
+    {
+      "question_id": "Q2",
+      "parent_id": null,
+      "maximum": 10.0,
+      "awarded": null,
+      "awarded_numeric": null,
+      "kind": "QUESTION_TOTAL",
+      "countable": false,
+      "inclusion_reason": "AMBIGUOUS \u2014 withheld from definite total",
+      "readability": "AMBIGUOUS",
+      "evidence": {
+        "file": "evaluated_booklet.pdf",
+        "page": 3,
+        "printed_page": 3,
+        "text": "Q2: 3/8 (overwritten)",
+        "bbox": {
+          "x0": 0.71,
+          "y0": 0.145,
+          "x1": 0.93,
+          "y1": 0.255
+        },
+        "pages": null
+      },
+      "related_evidence": [],
+      "flags": [
+        "AMBIGUOUS_MARK"
+      ]
+    },
+    {
+      "question_id": "Q3",
+      "parent_id": null,
+      "maximum": 10.0,
+      "awarded": "6.5",
+      "awarded_numeric": 6.5,
+      "kind": "QUESTION_TOTAL",
+      "countable": true,
+      "inclusion_reason": "Counted compulsory question total",
+      "readability": "READABLE",
+      "evidence": {
+        "file": "evaluated_booklet.pdf",
+        "page": 4,
+        "printed_page": 4,
+        "text": "Q3: 6.5/10",
+        "bbox": {
+          "x0": 0.71,
+          "y0": 0.145,
+          "x1": 0.93,
+          "y1": 0.255
+        },
+        "pages": null
+      },
+      "related_evidence": [],
+      "flags": []
+    },
+    {
+      "question_id": "Q4",
+      "parent_id": null,
+      "maximum": 10.0,
+      "awarded": "9",
+      "awarded_numeric": 9.0,
+      "kind": "QUESTION_TOTAL",
+      "countable": true,
+      "inclusion_reason": "Counted compulsory question total",
+      "readability": "READABLE",
+      "evidence": {
+        "file": "evaluated_booklet.pdf",
+        "page": 5,
+        "printed_page": 5,
+        "text": "Q4: 9/10",
+        "bbox": {
+          "x0": 0.71,
+          "y0": 0.145,
+          "x1": 0.93,
+          "y1": 0.255
+        },
+        "pages": null
+      },
+      "related_evidence": [],
+      "flags": []
+    },
+    {
+      "question_id": "Q5",
+      "parent_id": null,
+      "maximum": 10.0,
+      "awarded": "4.5",
+      "awarded_numeric": 4.5,
+      "kind": "QUESTION_TOTAL",
+      "countable": true,
+      "inclusion_reason": "Counted compulsory question total",
+      "readability": "READABLE",
+      "evidence": {
+        "file": "evaluated_booklet.pdf",
+        "page": 6,
+        "printed_page": 6,
+        "text": "Q5: 4.5/10",
+        "bbox": {
+          "x0": 0.71,
+          "y0": 0.145,
+          "x1": 0.93,
+          "y1": 0.255
+        },
+        "pages": null
+      },
+      "related_evidence": [],
+      "flags": []
+    }
+  ],
+  "flags": [
+    {
+      "flag_id": "GG14-F01",
+      "code": "AMBIGUOUS_MARK",
+      "severity": "REVIEW",
+      "status": "UNCERTAIN",
+      "title": "Q2 mark is ambiguous",
+      "message": "Observed annotation 'Q2: 3/8 (overwritten)' for Q2 could not be reliably read as a single numeric award. Possible candidates: 3, 8. GradeGuard will not guess.",
+      "question_ids": [
+        "Q2"
+      ],
+      "evidence": [
+        {
+          "file": "evaluated_booklet.pdf",
+          "page": 3,
+          "printed_page": 3,
+          "text": "Q2: 3/8 (overwritten)",
+          "bbox": {
+            "x0": 0.71,
+            "y0": 0.145,
+            "x1": 0.93,
+            "y1": 0.255
+          },
+          "pages": null
+        }
+      ],
+      "review_action": "Inspect the original physical booklet page to confirm the awarded mark.",
+      "resolution": "PENDING",
+      "reviewer_note": null,
+      "resolved_at": null
+    }
+  ],
+  "checks": [
+    {
+      "name": "Candidate and subject identifiers",
+      "status": "MATCH",
+      "evidence_summary": "question_paper.pdf p1; evaluated_booklet.pdf p1; cover_sheet.pdf p1; marks_register.pdf p1",
+      "detail": "All supplied document identifiers match."
+    },
+    {
+      "name": "Required answers have readable awarded marks",
+      "status": "UNCERTAIN",
+      "evidence_summary": "Booklet pages verified",
+      "detail": "One or more marks or selections are uncertain."
+    },
+    {
+      "name": "Awarded marks within maxima and policy bounds",
+      "status": "MATCH",
+      "evidence_summary": "Question paper (DEMO-CS-101)",
+      "detail": "All readable marks lie within stated bounds."
+    },
+    {
+      "name": "Sum of unambiguous awarded marks vs cover",
+      "status": "UNCERTAIN",
+      "evidence_summary": "Computed: WITHHELD; Cover: 36",
+      "detail": "Definite total withheld: Q2 mark is ambiguous."
+    },
+    {
+      "name": "Cover total vs marks register",
+      "status": "MATCH",
+      "evidence_summary": "Cover: 36; Register: 36",
+      "detail": "Cover sheet total matches marks register."
+    }
+  ],
+  "documents": [
+    {
+      "filename": "question_paper.pdf",
+      "role": "QUESTION_PAPER",
+      "candidate_id": null,
+      "exam_code": "DEMO-CS-101",
+      "page_count": 1,
+      "expected_page_count": null,
+      "visible_printed_pages": null,
+      "scan_notes": null,
+      "rotation_degrees": {},
+      "raw_text_notes": []
+    },
+    {
+      "filename": "evaluated_booklet.pdf",
+      "role": "EVALUATED_BOOKLET",
+      "candidate_id": "GG-014",
+      "exam_code": "DEMO-CS-101",
+      "page_count": 6,
+      "expected_page_count": null,
+      "visible_printed_pages": null,
+      "scan_notes": null,
+      "rotation_degrees": {},
+      "raw_text_notes": []
+    },
+    {
+      "filename": "cover_sheet.pdf",
+      "role": "COVER_SHEET",
+      "candidate_id": "GG-014",
+      "exam_code": "DEMO-CS-101",
+      "page_count": 1,
+      "expected_page_count": null,
+      "visible_printed_pages": null,
+      "scan_notes": null,
+      "rotation_degrees": {},
+      "raw_text_notes": []
+    },
+    {
+      "filename": "marks_register.pdf",
+      "role": "MARKS_REGISTER",
+      "candidate_id": "GG-014",
+      "exam_code": "DEMO-CS-101",
+      "page_count": 1,
+      "expected_page_count": null,
+      "visible_printed_pages": null,
+      "scan_notes": null,
+      "rotation_degrees": {},
+      "raw_text_notes": []
+    }
+  ],
+  "ignored_distractors": [],
+  "injection_alerts": [],
+  "priority_score": 15,
+  "generated_at": "2026-12-27T15:27:18.955851+00:00"
+}

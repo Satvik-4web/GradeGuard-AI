@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.egg-info/
+
+# Node / UI / Remotion
+ui/node_modules/
+ui/.vite/
+demo-video/node_modules/
+demo-video/out/
+demo-video/.remotion/
+live_cases/
+SUBMISSION_PACK/
+*.zip
+
+# Environment & secrets
+.env
+.env.local
+*.pem
+*.key
+
+# OS
+.DS_Store
+Thumbs.db
