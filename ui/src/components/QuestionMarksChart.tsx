@@ -1,4 +1,5 @@
 import React from 'react';
+import { motion } from 'framer-motion';
 import { AlertCircle, CheckCircle2, Eye, HelpCircle, MinusCircle, TrendingDown } from 'lucide-react';
 import type { AuditReport, EvidenceRef, LedgerRow } from '../types';
 
@@ -151,7 +152,7 @@ export const QuestionMarksChart: React.FC<Props> = ({ report, activeEvidence, on
         </div>
 
         <div className="space-y-2.5">
-          {classified.map(({ row, info }) => {
+          {classified.map(({ row, info }, idx) => {
             const isSelected =
               row.evidence &&
               activeEvidence?.file === row.evidence.file &&
@@ -168,14 +169,21 @@ export const QuestionMarksChart: React.FC<Props> = ({ report, activeEvidence, on
                 ? HelpCircle
                 : MinusCircle;
 
+            const targetWidth = `${Math.max(info.pct, row.awarded_numeric ? 4 : 0)}%`;
+
             return (
-              <button
-                key={row.question_id}
+              <motion.button
+                key={`${report.case_id}-${row.question_id}`}
+                initial={{ opacity: 0, x: -10 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ delay: idx * 0.045, duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
+                whileHover={{ y: -1.5, scale: 1.005 }}
+                whileTap={{ scale: 0.995 }}
                 onClick={() => row.evidence && onSelectEvidence(row.evidence)}
-                className={`group flex w-full flex-col gap-1.5 rounded-xl border p-3 text-left transition ${
+                className={`group flex w-full flex-col gap-1.5 rounded-xl border p-3 text-left transition-colors ${
                   isSelected
-                    ? 'border-cobalt-600 bg-cobalt-50/50 ring-2 ring-cobalt-200'
-                    : 'border-slate-100 bg-slate-50/60 hover:border-cobalt-400 hover:bg-white'
+                    ? 'border-cobalt-600 bg-cobalt-50/60 ring-2 ring-cobalt-200'
+                    : 'border-slate-100 bg-slate-50/60 hover:border-cobalt-400 hover:bg-white hover:shadow-sm'
                 }`}
               >
                 <div className="flex items-center justify-between gap-2">
@@ -197,25 +205,32 @@ export const QuestionMarksChart: React.FC<Props> = ({ report, activeEvidence, on
                       <span className="text-xs font-normal text-slate-400"> / {row.maximum}</span>
                     </span>
                     {row.evidence && (
-                      <span className="inline-flex items-center gap-1 rounded-md bg-white px-2 py-0.5 text-[10px] font-semibold text-slate-500 shadow-sm group-hover:text-cobalt-700">
+                      <span className="inline-flex items-center gap-1 rounded-md bg-white px-2 py-0.5 text-[10px] font-semibold text-slate-500 shadow-sm transition group-hover:bg-cobalt-50 group-hover:text-cobalt-700">
                         <Eye className="h-3 w-3" /> p{row.evidence.page}
                       </span>
                     )}
                   </div>
                 </div>
 
-                {/* Progress bar */}
+                {/* Animated Progress bar */}
                 <div className="relative h-2.5 w-full overflow-hidden rounded-full bg-slate-200/80">
                   {info.state === 'unclear' ? (
-                    <div className="h-full w-full bg-[repeating-linear-gradient(45deg,#fbbf24,#fbbf24_6px,#fef3c7_6px,#fef3c7_12px)] opacity-80" />
+                    <motion.div
+                      initial={{ opacity: 0 }}
+                      animate={{ opacity: 0.85 }}
+                      transition={{ duration: 0.4 }}
+                      className="h-full w-full bg-[repeating-linear-gradient(45deg,#fbbf24,#fbbf24_6px,#fef3c7_6px,#fef3c7_12px)]"
+                    />
                   ) : (
-                    <div
-                      className={`h-full rounded-full transition-all duration-500 ${info.barClass}`}
-                      style={{ width: `${Math.max(info.pct, row.awarded_numeric ? 4 : 0)}%` }}
+                    <motion.div
+                      initial={{ width: '0%' }}
+                      animate={{ width: targetWidth }}
+                      transition={{ delay: 0.08 + idx * 0.05, duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
+                      className={`h-full rounded-full ${info.barClass}`}
                     />
                   )}
                 </div>
-              </button>
+              </motion.button>
             );
           })}
         </div>
@@ -235,7 +250,8 @@ export const QuestionMarksChart: React.FC<Props> = ({ report, activeEvidence, on
             <div className="relative flex h-16 w-16 shrink-0 items-center justify-center" title="Readable questions accounted for">
               <svg className="h-16 w-16 -rotate-90" viewBox="0 0 64 64">
                 <circle cx="32" cy="32" r="26" fill="none" stroke="#E2E8F0" strokeWidth="6" />
-                <circle
+                <motion.circle
+                  key={`${report.case_id}-${accountedPct}`}
                   cx="32"
                   cy="32"
                   r="26"
@@ -244,8 +260,9 @@ export const QuestionMarksChart: React.FC<Props> = ({ report, activeEvidence, on
                   strokeWidth="6"
                   strokeLinecap="round"
                   strokeDasharray={ringCircumference}
-                  strokeDashoffset={ringOffset}
-                  className="transition-all duration-700"
+                  initial={{ strokeDashoffset: ringCircumference }}
+                  animate={{ strokeDashoffset: ringOffset }}
+                  transition={{ duration: 0.75, ease: [0.16, 1, 0.3, 1] }}
                 />
               </svg>
               <div className="absolute text-center leading-none">

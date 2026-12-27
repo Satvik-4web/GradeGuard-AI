@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
 import {
   BarChart3,
   Check,
@@ -105,6 +106,36 @@ export default function App() {
   const [resolutionNotes, setResolutionNotes] = useState<Record<string, string>>({});
   const [savingFlag, setSavingFlag] = useState<string | null>(null);
   const [demoIndex, setDemoIndex] = useState<number | null>(null);
+  const [showIntro, setShowIntro] = useState<boolean>(() => {
+    try {
+      return !sessionStorage.getItem('gg_intro_seen');
+    } catch {
+      return true;
+    }
+  });
+  const [verdictHover, setVerdictHover] = useState<{ x: number; y: number; active: boolean }>({
+    x: 50,
+    y: 50,
+    active: false,
+  });
+
+  useEffect(() => {
+    if (!showIntro) return;
+    const t = window.setTimeout(() => {
+      setShowIntro(false);
+      try {
+        sessionStorage.setItem('gg_intro_seen', '1');
+      } catch {}
+    }, 1650);
+    return () => window.clearTimeout(t);
+  }, [showIntro]);
+
+  const dismissIntro = () => {
+    setShowIntro(false);
+    try {
+      sessionStorage.setItem('gg_intro_seen', '1');
+    } catch {}
+  };
 
   const refreshCases = useCallback(() => {
     return fetch('/api/cases')
@@ -211,19 +242,99 @@ export default function App() {
     : [];
 
   return (
-    <div className="min-h-screen bg-paper text-ink">
+    <div className="blueprint-canvas min-h-screen text-ink">
+      {/* Sleek Opening Reveal Overlay */}
+      <AnimatePresence>
+        {showIntro && (
+          <motion.div
+            initial={{ opacity: 1 }}
+            exit={{ opacity: 0, y: -24, filter: 'blur(6px)' }}
+            transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
+            className="fixed inset-0 z-50 flex flex-col items-center justify-center overflow-hidden bg-slate-950 text-white"
+          >
+            {/* Blueprint grid + radial glow */}
+            <div
+              className="pointer-events-none absolute inset-0"
+              style={{
+                backgroundImage:
+                  'radial-gradient(circle at 50% 42%, rgba(37,99,235,0.28), transparent 55%), linear-gradient(to right, rgba(148,163,184,0.06) 1px, transparent 1px), linear-gradient(to bottom, rgba(148,163,184,0.06) 1px, transparent 1px)',
+                backgroundSize: '100% 100%, 48px 48px, 48px 48px',
+              }}
+            />
+
+            {/* Concentric expanding ring */}
+            <motion.div
+              initial={{ scale: 0.5, opacity: 0.6 }}
+              animate={{ scale: 2.6, opacity: 0 }}
+              transition={{ duration: 1.4, ease: [0.16, 1, 0.3, 1] }}
+              className="pointer-events-none absolute h-40 w-40 rounded-full border border-cobalt-400/60"
+            />
+
+            <motion.div
+              initial={{ scale: 0.75, opacity: 0, y: 18 }}
+              animate={{ scale: 1, opacity: 1, y: 0 }}
+              transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
+              className="relative flex flex-col items-center text-center px-6"
+            >
+              <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br from-cobalt-600 to-emerald-500 shadow-2xl shadow-cobalt-600/40 ring-1 ring-white/20">
+                <Scale className="h-8 w-8 text-white" />
+              </div>
+
+              <motion.h1
+                initial={{ opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.16, duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
+                className="mt-5 text-4xl font-extrabold tracking-tight sm:text-5xl"
+              >
+                GradeGuard AI
+              </motion.h1>
+
+              <motion.p
+                initial={{ opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.28, duration: 0.4 }}
+                className="mt-2 text-sm font-medium text-cobalt-200 sm:text-base"
+              >
+                Every answer accounted for. Every mark traceable.
+              </motion.p>
+
+              <motion.div
+                initial={{ opacity: 0, scale: 0.92 }}
+                animate={{ opacity: 1, scale: 1 }}
+                transition={{ delay: 0.42, duration: 0.35 }}
+                className="mt-6 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-4 py-1.5 font-mono text-xs text-emerald-300 backdrop-blur"
+              >
+                <span className="h-2 w-2 animate-pulse rounded-full bg-emerald-400" />
+                Patram 1.5 · 24 Fixtures · 0 False Clears
+              </motion.div>
+            </motion.div>
+
+            <button
+              onClick={dismissIntro}
+              className="absolute bottom-8 rounded-full border border-white/15 bg-white/5 px-4 py-1.5 text-xs font-semibold text-slate-300 transition hover:bg-white/15 hover:text-white"
+            >
+              Skip →
+            </button>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
       {/* Flagship Product Header */}
       <header className="sticky top-0 z-30 border-b border-slate-200/80 bg-white/90 backdrop-blur-xl">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-3">
-          <div className="flex items-center gap-3">
-            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-slate-950 text-white shadow-sm ring-1 ring-slate-800">
+          <button
+            onClick={() => setShowIntro(true)}
+            title="Replay opening animation"
+            className="group flex items-center gap-3 text-left"
+          >
+            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-slate-950 text-white shadow-sm ring-1 ring-slate-800 transition group-hover:scale-105 group-hover:bg-cobalt-800">
               <Scale className="h-5 w-5" />
             </div>
             <div className="leading-tight">
               <div className="flex items-center gap-2">
                 <span className="text-base font-extrabold tracking-tight text-slate-950">GradeGuard</span>
                 <span className="hidden items-center gap-1 rounded-full bg-emerald-50 px-2 py-0.5 text-[10px] font-bold text-emerald-800 ring-1 ring-emerald-200 sm:inline-flex">
-                  <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
+                  <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-500" />
                   Patram 1.5 · 13/15 Live
                 </span>
               </div>
@@ -231,45 +342,46 @@ export default function App() {
                 Evidence-first exam evaluation auditor
               </span>
             </div>
-          </div>
+          </button>
 
           <nav className="flex items-center gap-1 rounded-full border border-slate-200/90 bg-slate-100/90 p-1">
-            <button
-              onClick={() => setTab('desk')}
-              className={`inline-flex items-center gap-1.5 rounded-full px-4 py-1.5 text-xs font-bold transition ${
-                tab === 'desk' ? 'bg-slate-950 text-white shadow-sm' : 'text-slate-600 hover:text-slate-950'
-              }`}
-            >
-              <FileCheck2 className="h-3.5 w-3.5" />
-              Check Exam
-            </button>
-            <button
-              onClick={() => setTab('benchmark')}
-              className={`inline-flex items-center gap-1.5 rounded-full px-4 py-1.5 text-xs font-bold transition ${
-                tab === 'benchmark' ? 'bg-slate-950 text-white shadow-sm' : 'text-slate-600 hover:text-slate-950'
-              }`}
-            >
-              <BarChart3 className="h-3.5 w-3.5" />
-              Benchmarks
-            </button>
-            <button
-              onClick={() => setTab('sandbox')}
-              className={`inline-flex items-center gap-1.5 rounded-full px-4 py-1.5 text-xs font-bold transition ${
-                tab === 'sandbox' ? 'bg-slate-950 text-white shadow-sm' : 'text-slate-600 hover:text-slate-950'
-              }`}
-            >
-              <Sparkles className="h-3.5 w-3.5" />
-              Try Live
-            </button>
+            {([
+              ['desk', 'Check Exam', FileCheck2],
+              ['benchmark', 'Benchmarks', BarChart3],
+              ['sandbox', 'Try Live', Sparkles],
+            ] as const).map(([key, label, Icon]) => {
+              const active = tab === key;
+              return (
+                <button
+                  key={key}
+                  onClick={() => setTab(key)}
+                  className={`relative inline-flex items-center gap-1.5 rounded-full px-4 py-1.5 text-xs font-bold transition-colors ${
+                    active ? 'text-white' : 'text-slate-600 hover:text-slate-950'
+                  }`}
+                >
+                  {active && (
+                    <motion.span
+                      layoutId="activeNavPill"
+                      transition={{ type: 'spring', stiffness: 420, damping: 32 }}
+                      className="absolute inset-0 rounded-full bg-slate-950 shadow-sm"
+                    />
+                  )}
+                  <Icon className="relative z-10 h-3.5 w-3.5" />
+                  <span className="relative z-10">{label}</span>
+                </button>
+              );
+            })}
           </nav>
 
-          <button
+          <motion.button
+            whileHover={{ scale: 1.03 }}
+            whileTap={{ scale: 0.97 }}
             onClick={() => applyDemoStep(0)}
             className="inline-flex items-center gap-1.5 rounded-full bg-cobalt-700 px-4 py-2 text-xs font-bold text-white shadow-sm transition hover:bg-cobalt-800"
           >
             <Play className="h-3.5 w-3.5" />
             Watch Demo
-          </button>
+          </motion.button>
         </div>
       </header>
 
@@ -407,9 +519,27 @@ export default function App() {
               </div>
             ) : (
               <>
-                {/* STEP 2: Flagship Verdict Card */}
-                <section
-                  className={`overflow-hidden rounded-3xl border shadow-sm ${
+                {/* STEP 2: Flagship Verdict Card with Interactive Spotlight */}
+                <motion.section
+                  key={`verdict-${report.case_id}`}
+                  initial={{ opacity: 0, y: 12, scale: 0.99 }}
+                  animate={{ opacity: 1, y: 0, scale: 1 }}
+                  transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
+                  onMouseMove={(e) => {
+                    const rect = e.currentTarget.getBoundingClientRect();
+                    setVerdictHover({
+                      x: ((e.clientX - rect.left) / rect.width) * 100,
+                      y: ((e.clientY - rect.top) / rect.height) * 100,
+                      active: true,
+                    });
+                  }}
+                  onMouseLeave={() => setVerdictHover((p) => ({ ...p, active: false }))}
+                  style={{
+                    backgroundImage: verdictHover.active
+                      ? `radial-gradient(420px circle at ${verdictHover.x}% ${verdictHover.y}%, rgba(37, 99, 235, 0.08), transparent 65%)`
+                      : undefined,
+                  }}
+                  className={`relative overflow-hidden rounded-3xl border shadow-sm transition-shadow ${
                     verdict.tone === 'good'
                       ? 'border-emerald-200 bg-gradient-to-br from-emerald-50/90 via-white to-white'
                       : verdict.tone === 'warn'
@@ -505,7 +635,7 @@ export default function App() {
                     })}
                   </div>
                   </div>
-                </section>
+                </motion.section>
 
                 {/* Clear Visual Breakdown: Which questions are good / low / unclear / error */}
                 <QuestionMarksChart
